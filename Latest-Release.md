@@ -1,0 +1,26 @@
+The SoundCast v2.1.1 code and inputs reflect the latest model as of winter 2018.
+
+[SoundCast 2.0 code](https://github.com/psrc/soundcast/releases/tag/v2.0) was used in the [PSRC Regional Transportation Plan](https://www.psrc.org/our-work/rtp) (RTP) in Fall 2017. Furthermore, QCEW confidential employment data was also used in the RTP, and in comparison the inputs that are available online come from the [open LODES employment data source](https://lehd.ces.census.gov/data/).
+
+### Code
+The source code is available [here](https://github.com/psrc/soundcast/releases/tag/v2.1.1) on GitHub.
+Code changes since the SoundCast 2.0 release for the Regional Transportation Plan include:
+* Code and input clean up for easier model use
+* Mode choice for airport trips
+* Bug fix in destination choice model for social/recreation trips
+* Summary script refinement
+* Script that allows moving households and jobs for land use changes
+
+### Inputs
+The openly available inputs use LODES employment data. The [PSRC Regional Transportation Plan](https://www.psrc.org/our-work/rtp) used confidential QCEW employment data. Comparisons of model runs results using LODES vs. confidential QCEW can be found in this [draft document](files/Employment_Datasets_for_SoundCast_Draft1.docx).
+
+The 2014 Base Year inputs and 2040 Constrained Plan-Land Use Vision inputs are available for [download here](https://file.ac/Xdjmi8lb2dA/). The 2040 constrained plan represents the regional vision for land use and transportation under fiscal constraint.
+
+Note that zipped source code and inputs may cause run-time issues. Before unzipping these files, right-click the zipped folders and select "unblock" in the General pane. This will ensure that all files are accessible as required, especially for compiled Daysim programs. 
+
+
+
+
+
+
+
