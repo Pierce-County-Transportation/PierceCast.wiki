@@ -7,12 +7,12 @@ The following is a list of files produced by the model in the `outputs` folder u
 |**Bike**|Folder||
 |bike_attr.csv|File|Link attributes for bike assignment|
 |**DaySim**|Folder||
-|[_trip.tsv](https://github.com/psrc/soundcast/wiki/Outputs#trip-file-_triptsv)|File|Trips|
-|[_tour.tsv](https://github.com/psrc/soundcast/wiki/Outputs#tour-file-_tourtsv)|File|Tours|
-|[_person_day.tsv](https://github.com/psrc/soundcast/wiki/Outputs#person-day-file-_person_daytsv)|File|Person-day pattern|
-|[_household_day.tsv](https://github.com/psrc/soundcast/wiki/Outputs#household-day-file-_household_daytsv)|File|Household-day pattern|
-|[_person.tsv](https://github.com/psrc/soundcast/wiki/Inputs#synthetic-population-hh_and_personsh5)|File|Persons|
-|[_household.tsv](https://github.com/psrc/soundcast/wiki/Inputs#synthetic-population-hh_and_personsh5)|File|Households|
+|[_trip.tsv](https://github.com/RSGInc/PierceCast/wiki/Outputs#trip-file-_triptsv)|File|Trips|
+|[_tour.tsv](https://github.com/RSGInc/PierceCast/wiki/Outputs#tour-file-_tourtsv)|File|Tours|
+|[_person_day.tsv](https://github.com/RSGInc/PierceCast/wiki/Outputs#person-day-file-_person_daytsv)|File|Person-day pattern|
+|[_household_day.tsv](https://github.com/RSGInc/PierceCast/wiki/Outputs#household-day-file-_household_daytsv)|File|Household-day pattern|
+|[_person.tsv](https://github.com/RSGInc/PierceCast/wiki/Inputs#synthetic-population-hh_and_personsh5)|File|Persons|
+|[_household.tsv](https://github.com/RSGInc/PierceCast/wiki/Inputs#synthetic-population-hh_and_personsh5)|File|Households|
 |_full_half_tour.tsv|File|Full half tours (empty)|
 |_joint_tour.tsv|File|Joint tours (empty)|
 |_partial_half_tour.tsv|File|Partial half tours (empty)
@@ -20,8 +20,8 @@ The following is a list of files produced by the model in the `outputs` folder u
 |aggregate_logsums.*.dat|File|Aggregate logsum files|
 |archive_daysim_configuration.properties|File|DaySim configuration file|
 |archive_park_and_ride_shadow_prices.txt|File|Park-and-ride shadow prices|
-|[archive_shadow_prices.txt](https://github.com/psrc/soundcast/wiki/Inputs#shadow-pricing)|File|Shadow prices|
-|[buffered_parcels.dat](https://github.com/psrc/soundcast/wiki/Outputs#buffered-parcel-file-buffered_parcelsdat)|File|Buffered parcel file; this is an output from accessibility calculations and an input to DaySim|
+|[archive_shadow_prices.txt](https://github.com/RSGInc/PierceCast/wiki/Inputs#shadow-pricing)|File|Shadow prices|
+|[buffered_parcels.dat](https://github.com/RSGInc/PierceCast/wiki/Outputs#buffered-parcel-file-buffered_parcelsdat)|File|Buffered parcel file; this is an output from accessibility calculations and an input to DaySim|
 |run_*.log|File|Daysim log file
 |**Landuse**|Folder||
 |buffered_parcels.txt|File|Parcel files with network-buffered attributes (i.e., summaries of nearby attributes within given network distances from the parcel centroid)|
@@ -29,7 +29,7 @@ The following is a list of files produced by the model in the `outputs` folder u
 |**Logs**|Folder|Detailed log files. The "skims_log.txt" file is useful in debugging assignment convergence and run time.|
 |**Network**|Folder|Various network-level outputs|
 |daily_network_results.csv|Link-level attributes summed for all time periods|
-|[network_results.csv](https://github.com/psrc/soundcast/wiki/Outputs#Network-Outputs)|File|Link-level attributes by time of day period|
+|[network_results.csv](https://github.com/RSGInc/PierceCast/wiki/Outputs#Network-Outputs)|File|Link-level attributes by time of day period|
 |network_shape.csv|File|Link i and j coordinates for mapping results|
 |network_summary.xlsx|File|Summary of high level network results and screenlines|
 |network_summary_detailed.xlsx|File|Summary spreadsheet containing various assignment-related results. This is the primary network results file to be used.|

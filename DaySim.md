@@ -2,8 +2,8 @@ The core of Soundcast is person-level travel behaviors managed by a set of model
 
 A more detailed user's guide can be accessed [here](https://github.com/RSGInc/DaySim/wiki), which includes general descriptions and various technical and developer guides. 
 
-[Go here](https://github.com/psrc/soundcast/wiki/Debugging-Daysim) for help on debugging Daysim in Visual Studio.
+[Go here](https://github.com/RSGInc/PierceCast/wiki/Debugging-Daysim) for help on debugging Daysim in Visual Studio.
 
 ----
 
-Previous: [Overview](https://github.com/psrc/soundcast/wiki/Overview) | Next: [Network Assignment](https://github.com/psrc/soundcast/wiki/Network)
+Previous: [Overview](https://github.com/RSGInc/PierceCast/wiki/Overview) | Next: [Network Assignment](https://github.com/RSGInc/PierceCast/wiki/Network)

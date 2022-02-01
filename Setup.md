@@ -3,8 +3,12 @@ You can download the [2014 LODES based inputs here](https://file.ac/Xdjmi8lb2dA/
 
 Inputs for 2040 that represent the adopted Regional Transportation Plan are also [available here](https://file.ac/Xdjmi8lb2dA/). 
 
+#### Scenario Input files
+
+The [PierceCast Scenario Inputs](https://github.com/RSGInc/PierceCastScenarioInputs) contains scenario inputs to the PierceCast model. Copy the contents from the cloned PierceCast Scenario Inputs directory to the model input directory. For e.g. copy the contents from `C:\users\jane\piercecast_test\piercecastscenarioinputs-master\inputs` to `C:\users\jane\piercecast_test\piercecast-dev\inputs` folder.
+
 ## Input Configuration
-The primary control configuration for typical runs is the [input_configuration.py](https://github.com/psrc/soundcast/blob/master/input_configuration.py) file in the root directory of the Soundcast repository. This file should be updated to identify the location of model inputs prior to running. 
+The primary control configuration for typical runs is the [input_configuration.py](https://github.com/RSGInc/PierceCast/blob/master/input_configuration.py) file in the root directory of the Soundcast repository. This file should be updated to identify the location of model inputs prior to running. 
 
 ### Input Paths
 Near the top of input_configuration.py, ensure that following parameters are accurate and point to the proper input set. 
@@ -77,4 +81,4 @@ These components may be run or skipped individually, as defined by parameters in
 |shadow_con|30|% RMSE for shadow pricing convergence|
 
 -----
-### ----> Next Step: [Run](https://github.com/psrc/soundcast/wiki/Running-Soundcast)
+### ----> Next Step: [Run](https://github.com/RSGInc/PierceCast/wiki/Running-Soundcast)

@@ -10,7 +10,7 @@ Several sensitivity tests were run to prepare SoundCast for use in the plan, tes
 [This Tableau dashboard](https://public.tableau.com/profile/psrc.data#!/vizhome/Soundcast-2040-Transit-2014-Pop/SoundcastResults) shows a sensitivity test results from assuming a 2040 transit system in 2014.
 
 
-A sensitivity test also evaluated our [bike model](https://github.com/psrc/soundcast/wiki/Bike-Model).
+A sensitivity test also evaluated our [bike model](https://github.com/RSGInc/PierceCast/wiki/Bike-Model).
 
 # Example Outputs
 - [Travel maps](https://public.tableau.com/profile/psrc.data#!/vizhome/SoundCastmaps/TravelStory)
@@ -18,4 +18,4 @@ A sensitivity test also evaluated our [bike model](https://github.com/psrc/sound
 - [Plan performance presentation](https://www.psrc.org/sites/default/files/tpb201709-pres-t2040planperformance.pdf)
 
 ## Work in Progress
-- [Rideshare and Autonomous Vehicle Implementation](https://github.com/psrc/soundcast/wiki/Rideshare-and-Autonomous-Vehicles)
+- [Rideshare and Autonomous Vehicle Implementation](https://github.com/RSGInc/PierceCast/wiki/Rideshare-and-Autonomous-Vehicles)
