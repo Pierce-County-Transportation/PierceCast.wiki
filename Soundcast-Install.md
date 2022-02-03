@@ -13,18 +13,18 @@ Cloud servers are provided by AWS, which allow scalable machine power. An ideal 
 
 
 ## Clone PierceCast Repository
-Download the code base as a [ZIP file](https://github.com/RSGInc/PierceCast/archive/refs/heads/dev.zip), or use a [Git GUI or command line utility](https://git-for-windows.github.io/). For those unfamiliar with Git, we recommend downloading the code as a ZIP file for simplicity. 
+Download the code base as a [ZIP file](https://github.com/RSGInc/PierceCast/archive/refs/heads/dev.zip), or use a [Git GUI or command line utility](https://git-for-windows.github.io/). For those unfamiliar with Git, we recommend downloading the code as a ZIP file for simplicity. For the setup purposes we will assume that the repository is downloaded in  `C:\users\jane\piercecast_test\piercecast-dev` directory.
 
 **NOTE:** before unzipping any inputs or code, **be sure the folder is "unblocked"** by right-clicking the downloaded, zipped folder to access "Properties" -> "General"; check the boxed labeled "Unblock" in the Security section at the bottom of the window. 
 
 ## Clone PierceCastScenarioInputs Repository
 
-Download the code base as a [ZIP file](https://github.com/RSGInc/PierceCastScenarioInputs/archive/refs/heads/master.zip), or use a [Git GUI or command line utility](https://git-for-windows.github.io/). This repository is in the Git Large File Storage format. It will need git LFS that can be downloaded from [here](https://git-lfs.github.com/). Please follow the instructions listed on the [Git Page](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage) to install Git LFS.
+Download the code base as a [ZIP file](https://github.com/RSGInc/PierceCastScenarioInputs/archive/refs/heads/master.zip), or use a [Git GUI or command line utility](https://git-for-windows.github.io/). This repository is in the Git Large File Storage format. It will need git LFS that can be downloaded from [here](https://git-lfs.github.com/). Please follow the instructions listed on the [Git Page](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage) to install Git LFS. For the setup purposes we will assume that the scenario inputs repository is downloaded in  `C:\users\jane\piercecast_test\piercecastscenarioinputs-master` directory.
 
 ## Virtual Environment Setup
 PierceCast is designed to run in a virtual environment, which maintains a consistent set of Python library versions separate from other Python installations. To setup a new virtual environment for PierceCast on a new machine:
 
-* Download and install the Anaconda python library set. Here is a download [link to install Python 2.7 Anaconda version 2-4.3.1](https://repo.continuum.io/archive/Anaconda2-4.3.1-Windows-x86_64.exe) for PierceCast. We have found that May-June 2018 versions of Anaconda are not working well, so we've linked you to an anaconda version from 2017. _Here is a link to the page that contains [all the Anaconda versions](https://repo.continuum.io/archive/) in case you need them. 
+* Download and install the Anaconda python library set. Here is a download [link to install Python 3.7.10 Anaconda version 2020.07](https://repo.anaconda.com/archive/Anaconda3-2020.07-Windows-x86_64.exe) for PierceCast. Here is a link to the page that contains [all the Anaconda versions](https://repo.continuum.io/archive/) in case you need them. 
 
 
     * When prompted: 
@@ -35,10 +35,12 @@ PierceCast is designed to run in a virtual environment, which maintains a consis
 * After installed, open an Anaconda prompt and navigate to the downloaded/cloned [PierceCast repository](https://github.com/RSGInc/PierceCast). (e.g., `cd C:\users\jane\piercecast_test\piercecast-dev`)
 * **NOTE 9.27.19**: the virtual environment install file included in PierceCast Dev (inputs\model-spec.yml) is out of date and may not install properly. [Please update the file from this link](https://github.com/RSGInc/PierceCast/blob/dev/inputs/model-spec.yml) before running the following step. The text can be copied or the entire YML file can be downloaded to replace the version from Dev. 
 * Run the following command to build a virtual environment called "model" for running PierceCast:
-    `conda env create -f inputs\model-spec.yml`
-* This could take several minutes. If you need to uninstall the "model" environment at any point, you can use the command: `conda env remove -n model`
+    `conda env create -n model -f inputs\model-spec.yml`
+* Run the following command to build a virtual environment called "summary" for running PierceCast validation notebooks:
+    `conda env create -n summary -f inputs\summary-spec.yml`
+* This could take several minutes. If you need to uninstall the "model" environment at any point, you can use the command: `conda env remove -n model`. Similarly the "summary" environment can be uninstalled at any point by using the command: `conda env remove -n summary`.
 * This newly-created virtual environment *must be activated* to run PierceCast. To activate it run:
-    **`activate model`**
+    **`conda activate model`**
 * After activating the "model" environment, type **conda install xlrd** to install one more library.
 * **Every time a new prompt is opened, the virtual environment must be activated as above.** This ensures that Python is using the correct set of libraries to run PierceCast. 
 
@@ -56,12 +58,14 @@ Additionally, it's recommended to change the following paths for Toolboxes in th
 
 To check that Emme is working properly for the "model" environment, open an Anaconda prompt and try the following commands:
 
-     > activate model
-     > python
-     >>> import inro
-     >>> import inro.emme.desktop.app
+```python
+ > activate model
+ > python
+ >>> import inro
+ >>> import inro.emme.desktop.app
+```
 
-These commands import Inro's Python libraries into the "model" enviornment; if all is well, there should be no error messages. 
+These commands import Inro's Python libraries into the "model" enviornment; if all is well, there should be no error messages.
 
 ## .NET Framework
 
