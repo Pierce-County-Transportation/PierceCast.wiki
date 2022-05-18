@@ -1,4 +1,3 @@
-# Pierce County Model Development
 Date: 2022-05-13
 
 Attendees:
