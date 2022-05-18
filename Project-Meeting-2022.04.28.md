@@ -1,4 +1,3 @@
-# Pierce County Model Development
 Date: 2022-04-28
 
 Attendees: `Nagendra (RSG)`, `Garth (DKS)`, `Gerry, Neil (Pierce County)`
