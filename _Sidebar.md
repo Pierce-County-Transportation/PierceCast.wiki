@@ -31,5 +31,4 @@ The wiki describes the basic theory and process to use PierceCast for travel mod
 ### [Release Notes](https://github.com/RSGInc/PierceCast/wiki#release-notes)
 - [Notes on Latest Code and Inputs](https://github.com/RSGInc/PierceCast/releases/tag/v2.1.1)
 ### Project Management
-- [[Scope of Work]]
 - [[Meeting Notes]]
