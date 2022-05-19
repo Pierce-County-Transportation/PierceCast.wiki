@@ -43,7 +43,7 @@ Attendees:
 - Before making other improvements, working on a design memo to define specifications.
 
 **Base Year**
-- 2018, the same as PSRC’s SoundCast.
+- 2018, the same as PSRC’s current SoundCast.
 
 **PopulationSim**
 - For the base year, using SoundCast population files by simply updating the zone system. 
