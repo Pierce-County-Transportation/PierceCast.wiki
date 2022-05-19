@@ -18,7 +18,7 @@ Attendees:
 
 **Zones**
 - Thinking proof of concept run for runtime. 
-- Garth to follow up with Peter Bosha. multithreading and runtime improvement.
+- Garth to follow up with Peter Bosa. multithreading and runtime improvement.
 - County wants to add a few MAZs along a few corridors. If not too many, perhaps we add those as tazs in the emme network itself. Demand model will also benefit. Also, networks will be consistent. 
 
 **Focus Time Period**
