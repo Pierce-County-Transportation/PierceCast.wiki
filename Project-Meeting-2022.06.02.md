@@ -28,5 +28,5 @@ Garth suggested to document the process as we go through.
 - 15mins demand profile - plan to use factoring process. Start from hourly matrix and factor on origin side and mostly at gateways. Can we use resident model disaggregated time outputs? Other demand would somehow be disaggregated to 15-mins from 1-hour. DKS to explore.
 
 **Data**
-- only 60% of signals are geocoded. some logic? need data? gis file with signal. data will be helpful for spot checks. County to forward.
-- non-signal controls - can be scripted. 
+- Only 60% of signals are geocoded. some logic? need data? gis file with signal. data will be helpful for spot checks. County to forward.
+- Non-signal controls - can be scripted. 
