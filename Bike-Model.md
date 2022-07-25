@@ -1,10 +1,10 @@
-Bike trips are adjusted in Soundcast by modifying the network with bike perception factors that affect assignment. The bike model includes two distinct portions:
+Bike trips are adjusted in PierceCast by modifying the network with bike perception factors that affect assignment. The bike model includes two distinct portions:
 - network modification process, and
 - assignment and skimming.
 
 ## Network Modification
 Elevation change, bicycle provisions, and adjacent traffic volume and used to estimate a perceived travel cost along each network link. Work by Broach et al. (2012) in Portland provides the basis for a model that relates these three factors to perceived distance impacts. We use a simple elasticity calculation from this work to build a network attribute that represents considerations other than simple distance to assign trips. These attributes provide a more realistic representation of network conditions and provide a chance to test the impact of bike facility projects. 
-Network modifications are performed on an Emme-formatted network. Slope calculations require a network shapefile. Soundcast contains these shapefiles in inputs/networks as an input for smoothing network links. A script is used to overlay an elevation raster with network links, calculating elevation at 10-foot intervals on each link. This process consumes quite some time, but only needs to be run once per network. The script produces an Emme attribute file (emme_attr.in) which is stored with other Soundcast inputs in the “bikes” directory. Currently the slope calculation script is housing in the psrc/travel-modeling/slope repository, and needs to be ported to Soundcast and error-checked. 
+Network modifications are performed on an Emme-formatted network. Slope calculations require a network shapefile. PierceCast contains these shapefiles in inputs/networks as an input for smoothing network links. A script is used to overlay an elevation raster with network links, calculating elevation at 10-foot intervals on each link. This process consumes quite some time, but only needs to be run once per network. The script produces an Emme attribute file (emme_attr.in) which is stored with other PierceCast inputs in the “bikes” directory. Currently the slope calculation script is housing in the psrc/travel-modeling/slope repository, and needs to be ported to PierceCast and error-checked. 
 This script also attaches bike facility information to each link, based on the Bike Attributes table in the geodatabase. The Emme attributes file (emme_attr.in) contains two link attributes for the network (‘@upslp’ and ‘bkfac’). The first is directional upslope and the second is the numbered facility type, as defined in the geodatabase. Directional upslope is the total amount of incline in one direction along a link. It is not a simple sum of all increases and decreases between a node, but only a sum of the gained elevation. Thus, it measures the total amount of climbing that must be done along a link and disregards downhill travel. We do not consider downhill as a positive since there is no data on this from the Portland study on which we base our estimates. 
 
 Intersecting raster elevation and network data is a relatively simple, but time consuming process. It does require some cleaning after the fact to account for undesired representation of elevation changes across water bodies. Raster elevations represent changes under water, so bridge links appear to travel up and down the lake bottom or sea floor. To account for this we zero-out upslope on all bridges and ferry links. This is done using an intersection of a water body shapefile and the network shapefile, where slope values are amended programmatically. 
@@ -36,10 +36,10 @@ Table 2: Facility Type Perception Factors, based on Broach et al. (2012)
 Note that we sorted PSRC facilities into designations of premium, standard, or none, since Portland and Seattle use different bike infrastructure designs and designations. The premium category represents optimal riding conditions for all ages and abilities, where riders are separated fully from vehicle and pedestrian traffic. Standard represents some basic facilities such as striped lanes. Notice that these factors are negative, suggesting that any mile traveled on a premium or standard facility would feel 16 and 10% shorter, respectively, than riding on a link with no bicycle provisions. The script adds a facility perception factor coefficient for each link, based on its type. 
 
 Finally, another coefficient is added for link AADT, to account for the influence of adjacent vehicle volume on the link. This is calculated using the following assumptions. These are only calculated for links with no bike facilities. It is assumed that links with bike facilities are unaffected by adjacent volume, though that may not be realistic. 
- 
+
 Table 3. Auto Volume Perception Factors, based on Broach et al. (2012)
 
-AADT | Factor |
+| AADT | Factor |
 | ---- | ---- |
 | 10,000–20,000	| 0.368 |
 | 20,000–30,000	| 1.40|

@@ -1,6 +1,6 @@
-The latest model inputs are available on PSRC's ftp site.
-* [Download 2014 SoundCast Inputs](https://file.ac/0YOEQNBGcIg/)  (1.8 GB)
-* [Download 2040 SoundCast Inputs](https://file.ac/2RubnUBwQDs/) (1.8 GB)
+The latest model inputs are available on Github.
+* [Download 2018 PierceCast Scenario Inputs](https://github.com/RSGInc/PierceCastScenarioInputs)  (5.17 GB)
+* [Download 2040 PierceCast Inputs] (1.8 GB)
 
 
 The following table lists the directories and files in the `inputs` folder under the model directory root. Inputs are separated into the following directories:

@@ -1,4 +1,4 @@
-This section describes two network models used in Soundcast:
+This section describes two network models used in PierceCast:
 * [Network Assignment](https://github.com/RSGInc/PierceCast/wiki/Network#network-assignment)
 * [Network Skimming](https://github.com/RSGInc/PierceCast/wiki/Network#network-skimming)
 * [Bike Model](https://github.com/RSGInc/PierceCast/wiki/Network#bike-model)
@@ -137,7 +137,7 @@ The model also produces travel time skims for bike and walk modes. The skims are
 |mfbkpt	|Perceived biking time	
 
 # Bike Model
-Soundcast has a separate [bike assignment model](https://github.com/RSGInc/PierceCast/wiki/Bike-Model) that uses generalized cost based on multiple attributes that affect likelihood of biking on a roadway. Three important attributes are used in the calculation of bike cost (bike weight): 
+PierceCast has a separate [bike assignment model](https://github.com/RSGInc/PierceCast/wiki/Bike-Model) that uses generalized cost based on multiple attributes that affect likelihood of biking on a roadway. Three important attributes are used in the calculation of bike cost (bike weight): 
 1. Total vehicles on the roadway
 1. Bike facility - premium (Trail/Separated bike lane), standard (bike lane striped, Bike shoulder, and Wider lane/shared shoulder), or none
 1. Elevation gain (up slope) on the roadway

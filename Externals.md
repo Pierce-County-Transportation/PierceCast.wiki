@@ -1,11 +1,12 @@
+# NEEDS UPDATE
 
-External trip making in SoundCast consists of three distinct trip types:
+External trip making in PierceCast consists of three distinct trip types:
 
 * Trucks
 * Work Trips
 * Non-Work Trips
 
-External trips are an input to SoundCast and are balanced to observed vehicle volumes across 18 external stations in the region. Traffic volumes at external stations are updated with each new base year and are obtained from the Washington State Department of Transportation. 80% of the total non-truck external trips are assumed to be SOV and the remaining are treated as shared ride trips. The total daily external vehicle trips in the 2014 base year are:
+External trips are an input to PierceCast and are balanced to observed vehicle volumes across 18 external stations in the region. Traffic volumes at external stations are updated with each new base year and are obtained from the Washington State Department of Transportation. 80% of the total non-truck external trips are assumed to be SOV and the remaining are treated as shared ride trips. The total daily external vehicle trips in the 2014 base year are:
 
 ### Total Daily External Truck Trips
 |TAZ|Location|Daily Count|
@@ -55,7 +56,7 @@ Truck trips are based on a combination of observed truck counts where available 
 |3750|SR-302|**200**|
 
 ## External Work Related Vehicle Trips
-External work trips have been revised to use the US Census Longitudinal Employer-Household Dynamics (LEHD) datsets to assign external work trips to the region. These external work trips make up approximately 70% of the 313,000 daily vehicle trips that enter the region each and every day. These trips are a direct input to SoundCast and absorb a share of the jobs available in any given parcel. These distributions do not change into the future however the level of external activity is grown based on forecasted employment growth in the region. This adjusts total external trips over 45% between 2014 and 2040.
+External work trips have been revised to use the US Census Longitudinal Employer-Household Dynamics (LEHD) datsets to assign external work trips to the region. These external work trips make up approximately 70% of the 313,000 daily vehicle trips that enter the region each and every day. These trips are a direct input to PierceCast and absorb a share of the jobs available in any given parcel. These distributions do not change into the future however the level of external activity is grown based on forecasted employment growth in the region. This adjusts total external trips over 45% between 2014 and 2040.
 
 ### Total Daily External Work Vehicle Trips
 |TAZ|Location|Daily Count|

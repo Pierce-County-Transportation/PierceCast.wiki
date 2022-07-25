@@ -56,7 +56,7 @@ Additionally, it's recommended to change the following paths for Toolboxes in th
     - %<$ProjectPath>%\standard.mtbx
     - %<$EmmePath>%\toolboxes\manual.mtbx
 
-To check that Emme is working properly for the "model" environment, open an Anaconda prompt and try the following commands:
+To check that Emme is working properly for the "model" environment, open an Emme Shell and try the following commands:
 
 ```python
  > activate model

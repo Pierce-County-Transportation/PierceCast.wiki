@@ -1,6 +1,6 @@
-Trips to airports are generally outside the typical daily travel modeled with Daysim. In Soundcast, airport trips are estimated based on travel surveys and forecasts from Seattle-Tacoma International Airport. (In future modeling, Paine Field may need to be included, as commercial flights begin there soon.) 
+Trips to airports are generally outside the typical daily travel modeled with Daysim. In PierceCast, airport trips are estimated based on travel surveys and forecasts from Seattle-Tacoma International Airport. (In future modeling, Paine Field may need to be included, as commercial flights begin there soon.) 
 
-Trips to the airport are estimated using the following formula, based on surveys from New Jersey and North Carolina, and as applied in Minneapolis (via research by Fehr and Peers and Stantec):
+Trips to the airport are estimated using the following formula, as used in PierceCast, based on surveys from New Jersey and North Carolina, and as applied in Minneapolis (via research by Fehr and Peers and Stantec):
 
     - `Airport Trip Ends HBO (production zone) = 0.02112 * population`
     - `Airport Trip Ends WBO (production zone) = 0.01486 * employment`
@@ -17,5 +17,5 @@ Control totals are used to match Sea-Tac's current and forecasted total visitors
 |2035|189,617|
 |2040|211,228|
 
-After set to the control totals, trips are divided in half to represent trips to and from the airport. Trips are then split by mode using shares from home-based other trips previously derived for [external trips](https://github.com/RSGInc/PierceCast/wiki/Externals). These trips are further divided by time of day.
+After set to the control totals, trips are divided in half to represent trips to and from the airport. Trips are then split by mode using shares from home-based other trips previously derived for [external trips](https://github.com/RSGInc/PierceCast/wiki/Externals) **[Need Update]**. These trips are further divided by time of day.
 

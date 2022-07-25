@@ -1,9 +1,9 @@
-Soundcast inputs and outputs come in a variety of data formats. Many are conventional text or Emme files, while some are stored in formats like HDF5 which work with Python. This section will describe how to efficiently interact with special file formats and large text files that are generally too large for analysis in Excel. There are many ways to work with this data, but these examples show how PSRC works with the data internally. 
+PierceCast inputs and outputs come in a variety of data formats. Many are conventional text or Emme files, while some are stored in formats like HDF5 which work with Python. This section will describe how to efficiently interact with special file formats and large text files that are generally too large for analysis in Excel. There are many ways to work with this data, but these examples show how PSRC works with the data internally. 
 
 # Working with Large Text-Based Files
-There are many inputs and outputs that are simple text files, delimited by comma (CSV), whitespace, or tabs. Since Soundcast works at a highly disaggregate level of parcels and individual trips (over 15 million rows), these files can often be quite large. These large files often require merging operations (e.g., adding household information to trip records, parcel data to households, etc.) 
+There are many inputs and outputs that are simple text files, delimited by comma (CSV), whitespace, or tabs. Since PierceCast works at a highly disaggregate level of parcels and individual trips (over 15 million rows), these files can often be quite large. These large files often require merging operations (e.g., adding household information to trip records, parcel data to households, etc.) 
 
-For these reasons, PSRC uses the Python library **[Pandas](https://pandas.pydata.org/docs/user_guide/10min.html)** to work with almost all of the Soundcast data. Pandas allows users to quickly read and operate on text-based data much like one would in a sophisticated spreadsheet or in a database. Using Python for these operations has the added benefit of documenting procedures for repeatability and review. The following code snippets are provided to show examples of how the Pandas library is used to process some key input and output data. 
+For these reasons, PSRC uses the Python library **[Pandas](https://pandas.pydata.org/docs/user_guide/10min.html)** to work with almost all of the PierceCast data. Pandas allows users to quickly read and operate on text-based data much like one would in a sophisticated spreadsheet or in a database. Using Python for these operations has the added benefit of documenting procedures for repeatability and review. The following code snippets are provided to show examples of how the Pandas library is used to process some key input and output data. 
 
 To use Python for these procedures, we recommend using either an IDE or **[Jupyter notebooks](https://jupyter.org/)**
 
@@ -13,7 +13,7 @@ Load the pandas library and apply the handle "pd"; any time pd appears in the co
 
 For this example we will load a set of standard outputs for households and persons. We will **create a simple calculation of total workers per TAZ**. This will involve loading 2 datasets, merging them together, filtering, and aggregating. Though this specific measure is rudimentary, the methods demonstrated here are the basic building blocks for most analyses that need to be performed on this data.
 
-Note that the file path specified should be a full path (e.g., 'C://user/soundcast/outputs/daysim/_households.tsv') to the file location or the IDE/script should be running from the Soundcast root directory (e.g., 'C://user/soundcast').  
+Note that the file path specified should be a full path (e.g., 'C://user/piercecast/outputs/daysim/_households.tsv') to the file location or the IDE/script should be running from the PierceCast root directory (e.g., 'C://user/piercecast').  
 ```
 df_hh = pd.read_csv('outputs/daysim/_household.tsv', delim_whitespace=True)
 df_person = pd.read_csv('outputs/daysim/_person.tsv', delim_whitespace=True)
@@ -73,10 +73,10 @@ The following function uses this logic to extract each column of data to its app
 ```
 
 # Other Resources
-Many examples of using pandas for data analysis can be found on the web, as well as within the Soundcast code itself. Many of the Soundcast Jupyter Notebook (such as [this one](https://github.com/RSGInc/PierceCast/blob/master/scripts/summarize/notebooks/topsheet.ipynb)) can be viewed directly in the browser through Github. A set of other notebooks can be found in [scripts/summarize/standard/notebooks](https://github.com/RSGInc/PierceCast/tree/master/scripts/summarize/notebooks).
+Many examples of using pandas for data analysis can be found on the web, as well as within the PierceCast code itself. Many of the PierceCast Jupyter Notebook (such as [this one](https://github.com/RSGInc/PierceCast/blob/master/scripts/summarize/notebooks/topsheet.ipynb)) can be viewed directly in the browser through Github. A set of other notebooks can be found in [scripts/summarize/standard/notebooks](https://github.com/RSGInc/PierceCast/tree/master/scripts/summarize/notebooks).
 
 # Virtual Environments
-Soundcast is designed to be run within a virtual environment. This is a specific version of Python libraries and versions that can be turned on and off as needed. In addition to the virtual environment used by Soundcast, it may be useful to create other environments for different types of analysis. For instance, the environment used for Soundcast must use a specific, older version of Python 2, but as newer tools become available, users may want to use Python 3 separately. The following section describes how to create a new environment and install some specific libraries. The example is centered around the use of the **geopandas** library, which is very useful for spatial analyses often performed manually in ArcGIS. The geopandas library is very helpful for automating such processes, but works much better with Python 3. Therefore, we recommend installing a separate virtual environment for this as demonstrated below. 
+PierceCast is designed to be run within a virtual environment. This is a specific version of Python libraries and versions that can be turned on and off as needed. In addition to the virtual environment used by PierceCast, it may be useful to create other environments for different types of analysis. For instance, the environment used for PierceCast must use a specific, older version of Python 2, but as newer tools become available, users may want to use Python 3 separately. The following section describes how to create a new environment and install some specific libraries. The example is centered around the use of the **geopandas** library, which is very useful for spatial analyses often performed manually in ArcGIS. The geopandas library is very helpful for automating such processes, but works much better with Python 3. Therefore, we recommend installing a separate virtual environment for this as demonstrated below. 
 
 * [Download and install Anaconda with Python 3](https://repo.anaconda.com/archive/Anaconda3-2020.11-Windows-x86_64.exe)
 * After install is complete, open the Anaconda Prompt to [create a new virtual environment](https://docs.conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#creating-an-environment-with-commands): 
@@ -87,7 +87,7 @@ conda create --name myenv
 ```
 activate myenv
 ```
-* This should now display (*myenv*) in the command prompt, indicating that you are using the *myenv* environment. Now that it's activate, we will need to install some important libraries often used with Soundcast but not always available in a standard Anaconda install of Python. To add these libraries, enter the following commands (pressing Enter after each):
+* This should now display (*myenv*) in the command prompt, indicating that you are using the *myenv* environment. Now that it's activate, we will need to install some important libraries often used with PierceCast but not always available in a standard Anaconda install of Python. To add these libraries, enter the following commands (pressing Enter after each):
 ```
 conda install geopandas
 conda install h5py

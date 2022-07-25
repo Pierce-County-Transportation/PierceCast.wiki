@@ -2,12 +2,12 @@ The master model directory should contain the following directories/files after 
 
 |Name|Type|Source|Description |
 |----|----|------------|----|
-|[inputs](https://github.com/RSGInc/PierceCast/wiki/Inputs)|Directory|Initial Setup|Model inputs|
+|[inputs] **[Need Update]**|Directory|Initial Setup|Model inputs|
 |[scripts](https://github.com/RSGInc/PierceCast/wiki/Scripts)|Directory|Initial Setup|Python scripts|
 |daysim|Directory|Model Run|DaySim executable and supporting files|
-|projects|Directory|Model Run|Emme projects
-|Banks|Directory|Model Run|Emme banks
-|working|Directory|Model Run|DaySim working directory
+|projects|Directory|Model Run|Emme projects|
+|Banks|Directory|Model Run|Emme banks|
+|working|Directory|Model Run|DaySim working directory|
 |[outputs](https://github.com/RSGInc/PierceCast/wiki/Outputs)|Directory|Model Run|Model outputs|
 |run_soundcast.py|File|Initial Setup|Main model run file|
 |[emme_configuration.py](https://github.com/RSGInc/PierceCast/wiki/emme_configuration)|File|Initial Setup|Emme configuration settings file|
