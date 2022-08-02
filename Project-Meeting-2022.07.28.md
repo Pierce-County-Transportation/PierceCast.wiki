@@ -25,12 +25,6 @@ Attendees:
 - Hannah is working on automating DaySim calibration process
 - Coordinating with PSRC and Mark Bradley in obtaining the latest weighted household travel survey data for calibration
 
-## Other
-- County may need help with land use scenario application. Possibly 3 scenarios (year 2044) - no action, densifying, and high growth. 
-- Will need help in allocating land use from Jurisdiction level controls to zones\micr-zones, coding and running the model, analysis of results, documentation, and presentation to stakeholders.
-- Need help in design alternatives for each scenario. Dynameq could also be involved.
-- Jeff F at RSG would be best suited in leading this. Nagendra to invite him in the next meeting. 
-
 ## Data
 - **Land use data**
   - County is working with PSRC in updating the land use data.
@@ -48,6 +42,12 @@ Attendees:
   - Looks like pierce county time period data does not include higher volume facilities. Will be good to compare with PSRC and prepare a more comprehensive database. County to do this. 
 - **Transit boardings** 
   - Aditya to forward data in SoundCast model for county to review. 
+
+## Other
+- County may need help with land use scenario application. Possibly 3 scenarios (year 2044) - no action, densifying, and high growth. 
+- Will need help in allocating land use from Jurisdiction level controls to zones\micr-zones, coding and running the model, analysis of results, documentation, and presentation to stakeholders.
+- Need help in design alternatives for each scenario. Dynameq could also be involved.
+- Jeff F at RSG would be best suited in leading this. Nagendra to invite him in the next meeting. 
 
 ## Project Management
 - Nagendra is relocating to India this weekend. Will continue managing the project from India. The project team to always include Aditya in email communications. 
