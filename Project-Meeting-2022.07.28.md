@@ -35,10 +35,10 @@ Attendees:
 - **Land use data**
   - County is working with PSRC in updating the land use data.
   - Stefan (PSRC) pointed to their land use allocator tool (https://github.com/psrc/soundcast_landuse_scenario_builder). Nagendra to take a look. 
-- **INRIX speed data**. 
+- **INRIX speed data** 
   - County have the data processed. Will forward in the existing format for RSG\DKS to review. 
   - In addition to DTA corridor speed validations, the data could be useful for volume delay function adjustments in the PierceCast model.
-- **Streetlight OD data**. 
+- **Streetlight OD data** 
   - The data is in 22 districts. 12 districts in pierce county. 
   - Gary to forward zone equivalency and data. 
   - The data would be useful in comparing model OD flows. 
@@ -46,7 +46,7 @@ Attendees:
   - County is still working on merging the PSRC database and pierce county database. 
   - Looked at some locations, the magnitude was different. Looking more closely. 
   - Looks like pierce county time period data does not include higher volume facilities. Will be good to compare with PSRC and prepare a more comprehensive database. County to do this. 
-- **Transit boardings**. 
+- **Transit boardings** 
   - Aditya to forward data in SoundCast model for county to review. 
 
 ## Project Management
