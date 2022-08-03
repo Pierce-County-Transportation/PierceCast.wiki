@@ -52,4 +52,4 @@ Attendees:
 ## Project Management
 - Nagendra is relocating to India this weekend. Will continue managing the project from India. The project team to always include Aditya in email communications. 
 - Gary requested someone from RSG to attend in-person meetings with stakeholders. Joel or Jeff are in Portland and when needed can attend in-person meetings.
-- Nagendra to setup a meeting mid-august to provide status of the project to a broader team. Gary to invite Jessy and other county staff. Nagendra to invite Joel and Jeff.  
+- Nagendra to setup a meeting mid-august to provide status of the project to a broader team. Gary to invite Jesse and other county staff. Nagendra to invite Joel and Jeff.  
