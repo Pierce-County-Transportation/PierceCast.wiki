@@ -17,20 +17,20 @@ The wiki describes the basic theory and process to use Soundcast for travel mode
 - [Run](https://github.com/RSGInc/PierceCast/wiki/Running-Soundcast)
 - [Interpret Results](https://github.com/RSGInc/PierceCast/wiki/Model-Results)
 - [Python Tips for Working with Data](https://github.com/RSGInc/PierceCast/wiki/Python-Tips-for-Working-with-Soundcast-Data)
-- [[Cloud Information]]
-- [[Troubleshooting]]
+- Cloud Information
+- Troubleshooting
 
-### Model Directory
-- [Root](https://github.com/RSGInc/PierceCast/wiki/Root-Directory) **[Need Review]**
-- [Inputs](https://github.com/RSGInc/PierceCast/wiki/Inputs) **[Need Review]**
-- [Scripts](https://github.com/RSGInc/PierceCast/wiki/Scripts) **[Need Review]**
-- [Outputs](https://github.com/RSGInc/PierceCast/wiki/Outputs) **[Need Review]**
+### Model Directory [Need Review]
+- [Root](https://github.com/RSGInc/PierceCast/wiki/Root-Directory)
+- [Inputs](https://github.com/RSGInc/PierceCast/wiki/Inputs)
+- [Scripts](https://github.com/RSGInc/PierceCast/wiki/Scripts)
+- [Outputs](https://github.com/RSGInc/PierceCast/wiki/Outputs)
 
 
 ### Calibration and Testing
-- [[2014 Estimation]]
-- [[Current Calibration]]
-- [[Older Calibration]]
+- 2014 Estimation
+- Current Calibration
+- Older Calibration
 
 ### Release Notes
 - Notes on Latest Code and Inputs
