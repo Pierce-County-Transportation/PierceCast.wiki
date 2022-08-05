@@ -7,7 +7,7 @@ Attendees:
 **Action Items**
 > - Nagendra to setup a meeting mid-august
 > - Aditya to forward transit boarding data from PSRC database
-> - DKS to forward zone and network edits to county for review and incorporate in model inputsw
+> - DKS to forward zone and network edits to county for review and incorporate in model inputs
 > - DKS to work with Bentley on subarea network extraction and automation
 > - DKS to develop a data collection plan
 > - County to forward INRIX speed data
