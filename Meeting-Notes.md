@@ -1,4 +1,5 @@
 ### Meeting Notes
+- [[August 16, 2022|Project Meeting 2022.11.16]]
 - [[August 09, 2022|Project Meeting 2022.11.09]]
 - [[October 26, 2022|Project Progress 2022.10.26]]
 - [[August 18, 2022|Project Meeting 2022.08.18]]
