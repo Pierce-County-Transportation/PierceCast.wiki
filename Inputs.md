@@ -132,9 +132,9 @@ This sqlite database contains data that generally should not be updated by users
 |[**coefficients**](https://github.com/RSGInc/PierceCast/wiki/Inputs#coefficients)|DaySim coefficient files|
 |[**intrazonals**](https://github.com/RSGInc/PierceCast/wiki/Inputs#intrazonals)|Input files for intrazonal travel time calculations|
 |lookup|land use lookup tables for land use types|
-|[**roster**](https://github.com/RSGInc/PierceCast/wiki)|Daysim roster files|
-|[**skim_parameters**](https://github.com/RSGInc/PierceCast/wiki/Inputs#skim_params)|Parameter settings for skimming and assignment|
-|[**summaries**]|Definitions for aggregation summaries|
+|[**roster**](https://github.com/RSGInc/PierceCast/wiki/Inputs/#roster)|Daysim roster files|
+|[**skim_parameters**](https://github.com/RSGInc/PierceCast/wiki/Inputs#skim-params)|Parameter settings for skimming and assignment|
+|[**summaries**](https://github.com/RSGInc/PierceCast/wiki/Inputs#summaries)|Definitions for aggregation summaries|
 |[**trucks**](https://github.com/RSGInc/PierceCast/wiki/Inputs#trucks)|Truck model inputs|
 |[**vdfs**](https://github.com/RSGInc/PierceCast/wiki/Inputs#vdfs)|Volume-delay functions|
 
@@ -306,7 +306,7 @@ Note that scenario inputs should be stored in a standard location for PierceCast
 
 |Name|Description|
 |:----|:-----------|
-|[**landuse**](https://github.com/RSGInc/PierceCast/wiki/Inputs#landuse)|Landuse inputs|
+|[**landuse**](https://github.com/RSGInc/PierceCast/wiki/Inputs#land-use)|Landuse inputs|
 |[**networks**](https://github.com/RSGInc/PierceCast/wiki/Inputs#networks)|Network inputs|
 
 ## Networks
