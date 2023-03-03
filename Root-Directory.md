@@ -1,8 +1,8 @@
-The master model directory should contain the following directories/files after a Soundcast model run:
+The master model directory should contain the following directories/files after a PierceCast model run:
 
 |Name|Type|Source|Description |
 |----|----|------------|----|
-|[inputs] **[Need Update]**|Directory|Initial Setup|Model inputs|
+|[inputs](https://github.com/RSGInc/PierceCast/wiki/Inputs)|Directory|Initial Setup|Model inputs|
 |[scripts](https://github.com/RSGInc/PierceCast/wiki/Scripts)|Directory|Initial Setup|Python scripts|
 |daysim|Directory|Model Run|DaySim executable and supporting files|
 |projects|Directory|Model Run|Emme projects|

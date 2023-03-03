@@ -30,36 +30,60 @@ Network assignment is performed separately for each mode (auto and transit) and 
 ## Highway Assignment
 The highway assignment uses an equilibrium procedure to assign vehicle trips to the roadway network for different time periods. This is a user-optimal procedure that is based on the assumption that each traveler chooses a route that is the shortest time path. The highway assignment is performed in the Emme software and utilizes the gradient-based path analysis.
 
-The multi-class assignment is performed for 12 vehicle classes, which are developed based on mode and income group. Three income stratifications are used as follows
-
-**Highway Vehicle Classes**
-
-|Name|Description|Value of Time ($/hr)|
-|:------|:--------|:-----|
-| svtl1	 |SOV Income Level 1	|$13.07|
-| svtl2	 |SOV Income Level 2	|$26.14|
-| svtl3	 |SOV Income Level 3	|$43.56|
-| h2tl1	 |HOV 2 Income Level 1	|$21.78|
-| h2tl2	 |HOV 2 Income Level 2	|$32.67|
-| h2tl3	 |HOV 2 Income Level 3	|$54.45|
-| h3tl1	 |HOV 3 Income Level 1	|$26.14|
-| h3tl2	 |HOV 3 Income Level 2	|$38.11|
-| h3tl3	 |HOV 3 Income Level 3	|$59.89|
-| lttrk	 |Light Trucks	|$43.56|
-| metrk	 |Medium Trucks	|$49.00|
-| hvtrk	 |Heavy Trucks	|$54.45|
-
-The highway assignment procedure is applied iteratively; travel times are updated after each iteration to reflect congestion occurring on the network. These updates to travel time are based on a [volume-delay function](https://github.com/RSGInc/PierceCast/tree/master/inputs/model/vdfs) for each link. The majority of roads use a derivative of the volume-delay function originally developed by the Bureau of Public Roads (BPR). The free-flow time is based initially on the network data provided for each link and then updated in each iteration to represent the travel time from the last iteration. This process continues until “equilibrium" is reached, which is based on achieving one of the following criteria:
+The highway assignment procedure is applied iteratively; travel times are updated after each iteration to reflect congestion occurring on the network. These updates to travel time are based on a [volume-delay function](https://github.com/RSGInc/PierceCast/tree/dev/inputs/model/vdfs) for each link. The majority of roads use a derivative of the volume-delay function originally developed by the Bureau of Public Roads (BPR). The free-flow time is based initially on the network data provided for each link and then updated in each iteration to represent the travel time from the last iteration. This process continues until “equilibrium" is reached, which is based on achieving one of the following criteria:
 
 * The best relative gap is less than 0.01% (0.001). This is the difference between the current assignment and a perfect equilibrium assignment.
 * The normalized gap or trip time difference is less than 0.001. This is the difference between the mean trip time of the current assignment and the mean minimal trip time.
 
-All volume-delay functions use a time period factor (TPF) to convert daily volume-to-capacity ratios to time-period-specific ratios. The time period factors used for all modes are as follows:
+The multi-class assignment is performed for 12 vehicle classes, which are developed based on mode and income group. Three income stratifications are used as follows
+
+## Standard User Classes
+| User Class      | Definition|Value of Time ($/hr)
+| ----------- | ----------- | ------------ |
+| sov_inc1 | SOV Income Level 1 | $13.07 |
+| sov_inc2 | SOV Income Level 2 | $26.14 |
+| sov_inc3 | SOV Income Level 3 | $43.56  |
+| hov2_inc1 | HOV 2 Income Level 1 | $21.78  |
+| hov2_inc2 | HOV 2 Income Level 2 | $32.67 |
+| hov2_inc3 | HOV 2 Income Level 3 | $54.45 |
+| hov3_inc1 | HOV 3 Income Level 1 | $26.14 |
+| hov3_inc2 | HOV 3 Income Level 2 | $38.11 |
+| hov3_inc3 | HOV 3 Income Level 3 | $59.89 |
+| tnc_inc1 | TNC Income Level 1 | $21.78 |
+| tnc_inc2 | TNC Income Level 2 | $32.67 |
+| tnc_inc3 | TNC Income Level 3 | $54.45 |
+| medium_truck | Medium Trucks | $49.00 |
+| heavy_truck | Heavy Trucks | $54.45 |
+| walk| Walk Trips | |
+| bike| Bike Trips| |
+
+## Optional User Classes
+
+### Autonomous Vehicles
+Users may run scenarios with autonomous vehicles (AVs), which are assigned as separate classes. These will not be available unless provided in [input_configuration.py](https://github.com/RSGInc/PierceCast/blob/master/input_configuration.py) `include_av = True`. Values of time are assumed the same as conventional (non-AV) user classes. 
+
+| User Class      | Definition|
+| ----------- | ----------- |
+| av_sov_inc1 | AV SOV Income Level 1 |
+| av_sov_inc2 | AV SOV Income Level 2 |
+| av_sov_inc3 | AV SOV Income Level 3 |
+| av_hov2_inc1 | AV HOV 2 Income Level 1 |
+| av_hov2_inc2 | AV HOV 2 Income Level 2 |
+| av_hov2_inc3 | AV HOV 2 Income Level 3 |
+| av_hov3_inc1 | AV HOV 3 Income Level 1 |
+| av_hov3_inc2 | AV HOV 3 Income Level 2 |
+| av_hov3_inc3 | AV HOV 3 Income Level 3 |
+
+### Delivery Vehicles
+A rudimentary model to measure impacts of increased at-home delivery trips can be activated by setting `include_deliery = True` in [input_configuration.py](https://github.com/RSGInc/PierceCast/blob/master/input_configuration.py). Doing so will add another user class as follows. Delivery trips are calculated in the truck model, but are only assigned to the network and included in the model when this configuration is active. Total number of regional delivery trips can be assigned in the  `total_delivery_trips` field in [emme_configuration.py](https://github.com/RSGInc/PierceCast/blob/master/emme_configuration.py)
+
+| User Class      | Definition|
+| ----------- | ----------- |
+| delivery_truck | Delivery Trucks |
 
 
+## Turn Penalty Functions
 Turn penalties are included in the trip assignment model to either prohibit certain turn movements or to penalize certain turn movements. These are included in the model by identifying specific turn movements by their node numbers, and then coding the penalty function that will apply to these turn movements. The current model includes turn penalty functions to prohibit turns that cannot be made under “real world” conditions and to prohibit direct access from interchanges to HOV lanes where direct access ramps do not exist. Examples of different types of turn penalty functions are listed in the following table:
-
-**Turn Penalty Functions**
 
 |Penalty Function |Definition |Function |Range of Delay
 |-----|------------|----------|------------|
@@ -77,17 +101,15 @@ The model system uses Emme to perform a frequency-based transit assignment using
 The transit mode contains five transit submodes:
 
 **Transit Submodes**
-
-|Sub-mode|Description|
-|----|-----------|
-|b| Local Bus
-|p| Express Bus
-|r| Light Rail
-|c| Commuter Rail
-|f| Passenger Ferry
+| User Class      | Definition|
+| ----------- | ----------- |
+| LightRail| Light Rail Trips |
+| Ferry| Ferry Trips |
+| PassengerFerry | Passenger Ferry Trips |
+| CommuterRail | Commuter Rail Trips|
 
 # Network Skimming
-Network skims are produced by time period in HDF5 format and are stored [in the input directory](https://github.com/RSGInc/PierceCast/tree/master/inputs). The files contain both highway and transit skims.
+Network skims are produced by time period in HDF5 format and are stored [in the input directory](https://github.com/RSGInc/PierceCast/tree/dev/inputs). The files contain both highway and transit skims.
 
 ## Highway
 Four travel attributes are skimmed for every highway vehicle class: travel time (t), distance (d), cost (c), and generalized cost (g). The following table presents highway skims produced by the model. In the table, an `x` represents availability of the attribute for the vehicle class. For example, three skims are available for svtl1: travel time (svtl1t), travel distance (svtl1d), and travel cost (svtl1c).

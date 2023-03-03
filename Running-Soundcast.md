@@ -1,4 +1,4 @@
-## Running Soundcast
+## Running PierceCast
 Before running a PierceCast run please follow the instructions on [PierceCast Installation](https://github.com/RSGInc/PierceCast/wiki/Soundcast-Install) and [PierceCast Setup](https://github.com/RSGInc/PierceCast/wiki/Setup), and then open the Emme Shell. Use the shell to navigate to the PierceCast directory (e.g., `cd C:\users\jane\piercecast_test\piercecast-dev`). Note that the Emme Shell is more dependable than the standard Windows command prompt or the Anaconda prompt, so we recommend using it to run PierceCast.
 
 From the Emme Shell, start the virtual environment:
@@ -7,7 +7,7 @@ From the Emme Shell, start the virtual environment:
 Next to the cursor, you should see "(model)" indicating your virtual environment is active. To start a new run:
 `python run_soundcast.py`
 
-Sit back and relax. Run times are about 15 hours on PSRC servers. 
+Sit back and relax. Run times are about 22 hours on Pierce County servers. 
 
 ----
 ### Next Step: [Interpret Results](https://github.com/RSGInc/PierceCast/wiki/Model-Results)

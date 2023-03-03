@@ -17,5 +17,5 @@ Control totals are used to match Sea-Tac's current and forecasted total visitors
 |2035|189,617|
 |2040|211,228|
 
-After set to the control totals, trips are divided in half to represent trips to and from the airport. Trips are then split by mode using shares from home-based other trips previously derived for [external trips](https://github.com/RSGInc/PierceCast/wiki/Externals) **[Need Update]**. These trips are further divided by time of day.
+After set to the control totals, trips are divided in half to represent trips to and from the airport. Trips are then split by mode using shares from home-based other trips previously derived for [external trips](https://github.com/RSGInc/PierceCast/wiki/Externals). These trips are further divided by time of day.
 

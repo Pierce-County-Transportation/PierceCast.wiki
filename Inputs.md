@@ -5,37 +5,127 @@ The latest model inputs are available on Github.
 
 The following table lists the directories and files in the `inputs` folder under the model directory root. Inputs are separated into the following directories:
 
-* **base_year**: standard inputs that are updated only when the base year is adjusted. The current base year is 2014. Some future inputs pivot off base year data, using annualized growth (e.g., external trips). These change only when new model release versions are issues.  
-* **model**: model assumptions like coefficient values, parameters, and lookup tables. These generally do not change across model years and scenarios.
-* **scenario**: when a model run is started, a scenario folder is generated and populated with inputs copied from a location as specified in the input_configuration file. (This folder does not show up before initiating a model run.) Inputs in this folder are scenario specific and include network and various land use data.
+* [**base_year**](https://github.com/RSGInc/PierceCast/wiki/Inputs#base-year-inputs): standard inputs that are updated only when the base year is adjusted. The current base year is 2018. Some future inputs pivot off base year data, using annualized growth (e.g., external trips). These change only when new model release versions are issues. These inputs are external data provided by PSRC.
+* [**db**](https://github.com/RSGInc/PierceCast/wiki/Inputs#database-db-inputs): sqlite database containing a variety of standard inputs and validation data. This will be included in any standard input data provided by PSRC and Pierce County. 
+* [**model**](https://github.com/RSGInc/PierceCast/wiki/Inputs#model-inputs): model assumptions like coefficient values, parameters, and lookup tables. These generally do not change across model years and scenarios and are part of the PierceCast codebase on GitHub.
+* [**scenario**](https://github.com/RSGInc/PierceCast/wiki/Inputs#scenario-inputs): when a model run is started, a scenario folder is generated and populated with inputs copied from a location as specified in the input_configuration file. (This folder does not show up before initiating a model run.) Inputs in this folder are scenario specific and include network and various land use data. These inputs are external data provided by PSRC and Pierce County.
 
-The following details are discuss these 3 categories separately.
+This folder also contains 2 Anaconda virtual environment templates (stored on GitHub) to be used on initial setup of PierceCast. 
+* environment.yml
+* summary.yml
 
-## Base Year Inputs
+The following details discuss the 4 input categories mentioned above in more detail.
+
+# Base Year Inputs
 
 |Name|Description|
 |:----|:-----------|
-|ObservedTravelTimes.xlsx||
-|all_streets_links_2014.csv|All street network links in format: from_node, to_node, length
-|all_streets_nodes_2014.csv|All street nodes in format: node_id, x_coord (feet), y_coord (feet)
-|bike_count_link.csv|Observed bike data|
+|all_streets_links.csv|All street network links in format: from_node, to_node, length
+|all_streets_nodes.csv|All street nodes in format: node_id, x_coord (feet), y_coord (feet)
 |enlisted_personnel.csv|Zonal count of military personel|
-|loop_counts_2014.csv||
-|[node_index_2014.txt](https://github.com/RSGInc/PierceCast/wiki/Inputs#node-index-file-node_index_2014txt)|Node index file|
-|observed_daily_counts.csv|2014 daily count totals|
-|observed_screenline_volumes.json|2014 screenline volumes|
-|observed_travel_times.json|2014 observed travel time times on highways and arterials|
-|[parcel_nodes_2014.txt](https://github.com/RSGInc/PierceCast/wiki/Inputs#parcel-to-nodes-file-parcel_nodes_2014txt)|Nearest all-street nodes for parcels|
-|parking_gz.csv|Regions ("ensembles") that define different parking cost areas|
-|psrc_node_node_index.dat|Input for accessibility calculations|
-|psrc_parcel_nodes.dat|2014 network node information, used for accessibility calculations|
-|[psrc_worker_ixxifractions.dat](https://github.com/RSGInc/PierceCast/wiki/Inputs#ixxi-worker-fractions-psrc_worker_ixxifractionsdat)|Zone-based shares of workers who are in-commuting and out-commuting| 
-|screenline_count_ids.txt|2014 Observed counts on screenlines|
-|screenline_dict.json|Lookup between screenline IDs and locations|
-|taz2010.geojson|TAZ mapping file in geojson format|
-|transit_agency_dict.json||
+|[node_index_2018.txt](https://github.com/RSGInc/PierceCast/wiki/Inputs#node-index-file-node_index_2018txt)|Node index file|
+|[node_to_node_distance_2018.h5](https://github.com/RSGInc/PierceCast/wiki/Inputs#node-to-node-distance-file-node_to_node_distance_2018h5)|Pre-computed distances between all-streets network nodes|
+|[parcel_nodes_2018.txt](https://github.com/RSGInc/PierceCast/wiki/Inputs#parcel-to-nodes-file-parcel_nodes_2018txt)|Nearest all-street nodes for parcels|
+|survey|2017/2019 combined survey records used for validation and summaries|
 
-## Model Inputs
+
+### Parcel-to-Nodes File (parcel_nodes_2018.txt)
+This file is ASCII delimited with a header record.
+
+|Field	        |Valid Values	|Description|
+|:------        | :--------------:| :---------|
+|parcelid	|1-9999999	|The parcel ID number; this file must have the same number of records as the raw parcel file, with the parcel IDs in the same order
+|node_id	|1-999999999	|The ID of the nearest all-streets network node; this is an integer that does not need to be unique in this file (two or more parcels may share the same nearest node.)  
+
+Relevant DaySim configuration parameters:
+* RawParcelNodePath  (string file name and path)
+* RawParcelNodeDelimiter  (ASCII code, 9=tab, 32=space, 44=comma)
+
+### Node Index File (node_index_2018.txt)
+This file is ASCII delimited with a header record.
+
+|Field	        |Valid values	|Description|
+|:------        | :--------------:| :---------|
+|ANodeID	|1-9999999	|The A-Node ID, from the all-streets network; for efficiency, there should be a node present in the ParcelNode file 
+|FirstRecord	|1-999999999	|The position in the NodeNodeDistances file for the first record with ANodeID as the A node
+|LastRecord	|1-999999999	|The position in the NodeNodeDistances file for the last record with ANodeID as the A node (LastRecord >= FirstRecord)
+
+Relevant DaySim configuration parameters:
+* NodeIndexPath  (string file name and path)
+* NodeIndexDelimiter  (ASCII code, 9=tab, 32=space, 44=comma)
+
+### Node-to-Node Distance File (node_to_node_distance_2018.h5)
+DaySim is designed to take advantage of more accurate distances for short distance on-street trips than are available from the TAZ-to-TAZ road network skims. These more accurate shortest-path node-to-node distances are calculated from an “All Streets Network” which is a network (as the name indicates) that consists of all the streets in the model region. A typical model network would only consist of freeways, expressways, and major and minor arterials.  This coarser network cannot accurately represent the accessibility between small geographies such as parcels. These short distance microzone-level impedances are most important for non-motorized trips such as bike and walk trips. Thus, facilities such a freeways and expressways, freeway ramps, and other facilities that are not available to non-motorized modes are excluded from the all-streets based network path building.  In addition, short driveways (if present) are also typically dropped from the all-streets network in order to reduce the computation burden.  The modified all streets network is then used to generate node-to-node shortest path distance. These short distance impedances are directly used by the Daysim choice models, in conjunction with more typical TAZ-based impedances. 
+
+The node to node distance file needs to be updated only when there are significant changes in the all-street network (more or fewer links). As currently the node-to-node distances are created using based on shortest distance path (link length), the link attributes other than length do not matter. PSRC has a process to generate the distance file, so if an updated all-street network is available, the process can be run and an updated distance file can be generated.
+
+This file is in HDF5 format.
+
+|Field	        |Valid values	|Description|
+|:------        | :--------------:| :---------|
+|ANodeID	|1-9999999	|The ANode ID, from the all-streets network; for efficiency, there should be a node present in the ParcelNode file
+|BNodeID	|1-9999999	|The BNode ID, from the all-streets network; for efficiency, there should be a node present in the ParcelNode file; the file should be sorted first by ANodeID and then by BNodeID within ANodeID
+|Distance	|1-999999999	|The node-node shortest-path distance, in length units (typically feet)  
+
+Relevant DaySim configuration parameters:
+* NodeDistancesPath  (string file name and path)
+* NodeDistancesDelimiter  (ASCII code, 9=tab, 32=space, 44=comma, 0=binary)
+
+# Database (db) Inputs
+This sqlite database contains data that generally should not be updated by users. Data may be reviewed by making a local connection to the database with Python or a GUI such as [DB Browser for SQLite](https://sqlitebrowser.org/). The table provides a brief overview of the database contents. Note that not all of the tables may be used in the latest version of Soundcast.
+
+|Table Name|Data Type|Description|
+|:----|:----|:----|
+|acs_commute_mode_by_workplace_geog|Validation|ACS commute mode based on workplace location at the tract level|
+|acs_commute_mode_by_home_tract|Validation|ACS commute mode based on home tract|
+|auto_externals|Supplemental Trip Model||
+|base_year_scaling|PierceCast|Household and population totals for 2014 and 2018 provided for scaling|
+|daily_counts|Validation|Daily traffic volumes on select routes|
+|district_work_flows|Validation|CTPP flows between districts|
+|enlisted_personnel|Supplemental Trip Model||
+|external_nonwork|Supplemental Trip Model||
+|external_trip_distribution|Supplemental Trip Model||
+|externals_db|Supplemental Trip Model||
+|externals_unadjusted|Supplemental Trip Model||
+|gravity_model_coefficients|Supplemental Trip Model||
+|group_quarters|Supplemental Trip Model||
+|heavy_truck|Supplemental Trip Model||
+|hourly_counts|Validation|Hourly traffic counts for selections of links|
+|ixxi_mode_share|Supplemental Trip Model||
+|jblm_trips|Supplemental Trip Model||
+|job_attractions|Supplemental Trip Model||
+|job_productions|Supplemental Trip Model||
+|job_trip_rates|Supplemental Trip Model||
+|light_rail_Station_boardings|Validation|Observed light rail boarding|
+|light_rail_station_targets|Validation|Sound Transit ridership forecasts|
+|mode_choice_parameters|Supplemental Trip Model||
+|observed_auto_ownership_acs_block_group|Validation||
+|observed_bike_volumes|Validation||
+|observed_corridor_speeds|Validation||
+|observed_external_volumes|Validation||
+|observed_screenline_volumes|Validation||
+|observed_transit_boardings|Validation||
+|parcel_2014_geography|||
+|pracel_2018_geography|||
+|parking_costs|||
+|parking_zones|||
+|psrc_zones|||
+|rate_adjustments|||
+|running_emission_rates|||
+|running_emission_rates_by_veh_type|||
+|seatac|||
+|special_generators|||
+|start_emission_rates|||
+|start_emission_rates_by_veh_type|||
+|taz_geography|||
+|time_of_day_factors|||
+|trip_rates|||
+|truck_inputs|||
+|truck_operating_costs|||
+|truck_time_of_day_factors|||
+|vehicle_population|Emissions Model|Vehicles registered by type (light, medium, heavy) and county|
+
+# Model Inputs
 
 |Name|Description|
 |:----|:-----------|
@@ -44,24 +134,183 @@ The following details are discuss these 3 categories separately.
 |lookup|land use lookup tables for land use types|
 |[**roster**](https://github.com/RSGInc/PierceCast/wiki)|Daysim roster files|
 |[**skim_parameters**](https://github.com/RSGInc/PierceCast/wiki/Inputs#skim_params)|Parameter settings for skimming and assignment|
-|[**supplemental**](https://github.com/RSGInc/PierceCast/wiki/Inputs#supplemental)|Supplemental model inputs|
+|[**summaries**]|Definitions for aggregation summaries|
 |[**trucks**](https://github.com/RSGInc/PierceCast/wiki/Inputs#trucks)|Truck model inputs|
 |[**vdfs**](https://github.com/RSGInc/PierceCast/wiki/Inputs#vdfs)|Volume-delay functions|
 
+## Coefficients
+This directory contains 23 files providing coefficients for different DaySim models. The coefficient files are in *.F12 format and can be edited by the user for calibration purposes.
+
+Here is a list of coefficient files in the directory:
+
+|Coefficient File| Model|
+|----------------|------------|
+|[AutoOwnershipModel_psrcper1.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/AutoOwnershipModel.F12)| Auto ownership model
+|[EscortTourModeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/EscortTourModeModel.F12)| Escort tour mode model
+|[IndividualPersonDayPatternModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/IndividualPersonDayPatternModel.F12)| Individual person day pattern model
+|[IntermediateStopGenerationModel_psrcper1.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/IntermediateStopGenerationModel.F12)|Intermediate stop generation model
+|[IntermediateStopLocationModel_psrcper1.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/IntermediateStopGenerationModel.F12)| Intermediate stop location model
+|[OtherHomeBasedTourModeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/OtherHomeBasedTourModeModel.F12)|Other home based tour mode model
+|[OtherHomeBasedTourTimeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/OtherHomeBasedTourTimeModel.F12)|Other home based tour time model
+|[OtherTourDestinationModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/OtherTourDestinationModel.F12)|Other tour destination model
+|[PayToParkAtWorkplaceModel_psrcper1.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/PayToParkAtWorkplaceModel_psrcper1.F12)|Pay to park at workplace model
+|[PersonExactNumberOfToursModel_psrcper1.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/PersonExactNumberOfToursModel_psrcper1.F12)|Person exact number of tours model
+|[SchoolLocationModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/SchoolLocationModel.F12)|School location model
+|[SchoolTourModeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/SchoolTourModeModel.F12)|School tour mode model
+|[SchoolTourTimeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/SchoolTourTimeModel.F12)|School tour time model
+|[TransitPassOwnershipModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/TransitPassOwnershipModel.F12)|Transit pass ownership model
+|[TripModeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/TripModeModel.F12)|Trip mode model
+|[TripTimeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/TripTimeModel.F12)|Trip time model
+|[WorkbasedSubtourGenerationModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/WorkBasedSubtourGenerationModel.F12)|Work-based subtour generation model
+|[WorkBasedSubtourModeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/WorkBasedSubtourModeModel.F12)|Work-based subtour mode model
+|[WorkBasedSubtourTimeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/WorkBasedSubtourTimeModel.F12)|Work-based subtour time model
+|[WorkLocationModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/WorkLocationModel.F12)|Work location model
+|[WorkTourDestinationModel_psrcper1.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/WorkTourDestinationModel_psrcper1.F12)|Work tour destination model
+|[WorkTourModeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/WorkTourModeModel.F12)|Work tour mode model
+|[WorkTourTimeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/WorkTourTimeModel.F12)|Work tour time model
+
+## Emissions
+This folder contains vehicle emissions rates which have moved to the soundcast sqlite database in most recent versions. See definitions in the database table above.
+
+## Intrazonals
+This directory contains files for intrazonal travel time calculations.
+
+|File Name|Description|
+|----|------|
+|destination_tt.in|Terminal times (in minutes) destination/attraction trip end
+|origin_tt.in|Terminal times (in minutes) origin/production trip end
+|taz_acres.in|Zone area in acres
+
+
+## Lookup
+This directory contains a variety of a lookup data tables, often used for legacy summaries. Many are no longer used. User should refer instead to data tables in the soundcast sqlite database for validation and observed data.
+
+## Roster
+This directory contains mode and path type roster files that relates Daysim to assignment skims. Additionally, due to hard-coded limitations in Daysim, **skim outputs for each time-of-day assignment period are located within this folder in h5 format.**
+
+Both the roster and roster combination files described below are generated from the CSV files in the `inputs\model\roster\templates` directory. These files are built dynamically based on model settings defined in `input_configuration.py` and `emme_configuration.py`. This allows users to add or remove certain modes like TNCs and AVs through a single configuration setting, without making multiple changes throughout the model setup. Please note that if any changes are made to these files, they must be made to those in the templates directory, which will overwrite and CSVs in the higher level directory (`inputs\model\roster`).
+
+### Roster File (psrc_roster.csv)
+The roster file is a convenient and flexible way to define which skim matrices are used for all modes/path types and level-of-service (LOS) variables for all times of day. The file is a CSV file with a header record.
+
+|Field	      |Description|
+|:------      | :---------|
+|#variable	|Skim variable label, as referred to in the DaySim code
+|mode	        |Skim mode label, as referred to in the DaySim code and present in the Roster Combinations file (walk, bike, SOV, HOV2, HOV3, transit, park-and-ride, school-bus, or other)
+|path-type	|Path type label, as refereed to in the DaySim code, and the mode/path type combination must be TRUE in the Roster Combinations file (full-network, no-tolls, local-bus, light-rail, premium-bus, commuter-rail, or ferry)
+|vot-group	|Value of time class, with boundaries set in the properties file; valid values are very-low, low, medium, high, very-high, or all 
+|start-minute	|First minute for which skim applies, in minutes past midnight
+|end-minute	|Last minute for which skim applies, in minutes past midnight; if lower than start-minute, then period spans midnight
+|length	|The “zone” system used for the matrix; “maxzone” uses Zone, “transitstop” uses TransitStopArea, “null” returns a value of 0 instead of reading in a matrix (in which case the “file-type” and “name” columns should also be “null”)|
+|File-type	|The format of the file (text-ij, TransCAD, Cube, Emme, VISUM-binary, HDF5, OMX, BIN, or null)
+|name	|The matrix file name (plus the table name for HDF5 or OMX files); the directory path is assumed to be the same as for the Roster file
+|field	|The matrix number on the file for the particular variable; for “text-ij,” it is the column number; for “Cube,” it is the Cube matrix number
+|transpose	|If TRUE, DaySim will use the transpose of the matrix that is read in; this indicates that the origin and destination zones for the matrix should be “switched” and the transpose should be used 
+|blend-variable	|This is the variable to use for “short-distance blending;” it is only relevant for the walk, bike, and auto modes, but not for transit; in practice, this should always be set as “distance," which is what the DaySim code assumes
+|blend-path-type	|This is the path type to use for “short-distance blending;" if it is set to “null,” then DaySim assumes that the “blend-path-type” is the same as the “path-type” entry on the same row
+|factor	|A factor to be applied to the matrix (e.g., 20 to turn walk distance to time); if null, then factor is 1
+|scaling	|If TRUE, matrix is scaled by 100 before being stored as a 2-byte integer; BIN matrices are assumed to already be scaled
+
+
+### DaySim Roster Combinations File (psrc-roster.combinations.csv)
+The roster combinations file is used with the Roster file to determine which mode-path type combinations are valid in the Roster file. A “path type” is essentially a “submode” in DaySim, such as tolled versus nontolled networks for auto modes or local bus versus light rail (plus optional bus) networks for transit. The file has columns that enumerate the nine modes used in the current model system (walk, bike, SOV, HOV2, HOV3, transit, park-and-ride, school-bus, and other) and seven rows that enumerate the path types currently used (full-network, no-tolls, local-bus, light-rail, premium-bus, commuter rail, ferry). The cells are TRUE for valid combinations within DaySim and FALSE otherwise.
+
+Here is an example of the file:
+
+|#	        |Walk	|Bike	|SOV	|HOV2	|HOV3	|Transit |Park-and-Ride	|School Bus|Other|
+|---------------|-------|-------|-------|-------|-------|--------|-------|-------|------|
+|Full-Network	|TRUE	|TRUE	|TRUE	|TRUE	|TRUE	|FALSE	 |FALSE	|TRUE	|FALSE
+|No-Tolls	|FALSE	|FALSE	|TRUE	|TRUE	|TRUE	|FALSE	 |FALSE	|FALSE	|FALSE
+|Local-Bus	|FALSE	|FALSE	|FALSE	|FALSE	|FALSE	|TRUE	 |TRUE	|FALSE	|FALSE
+|Light-Rail	|FALSE	|FALSE	|FALSE	|FALSE	|FALSE	|TRUE	 |TRUE	|FALSE	|FALSE
+|Premium-Bus	|FALSE	|FALSE	|FALSE	|FALSE	|FALSE	|TRUE	 |TRUE	|FALSE	|FALSE
+|Commuter-Rail	|FALSE	|FALSE	|FALSE	|FALSE	|FALSE	|TRUE	 |TRUE	|FALSE	|FALSE
+|Ferry	        |FALSE	|FALSE	|FALSE	|FALSE	|FALSE	|TRUE	 |TRUE	|FALSE	|FALSE
+
+
+## Skim Parameters
+This directory contains settings for skimming and assignment with multiple directories. The directory location and function of each file is noted below:
+
+|Folder|File|Description|
+|----|------|-------|
+|auto|attribute_based_skim.json||
+|auto|path_based_assignment.json||
+|auto|path_based_generalized_cost.json||
+|auto|path_based_volume.json||
+|lookup|demand_crosswalk_ab_4k_dictionary.json||
+|lookup|intrazonal_dictionary.json||
+|lookup|link_calculation.json||
+|lookup|time_of_day.txt||
+|lookup|time_of_day_crosswalk_ab_4k_dictionary.json||
+|lookup|time_of_day_crosswalk_ab_4k_dictionary.json||
+|nonmotor|bike_assignment.json||
+|nonmotor|bike_network_setup.json||
+|nonmotor|bike_skim_setup.json||
+|nonmotor|bike_walk_assignment.json||
+|nonmotor|bike_walk_matrix_dict.json||
+|templates|demand_matrix_dictionary_template.txt||
+|templates|matrix_balancing_spec.json||
+|templates|matrix_calc_spec.json||
+|templates|matrix_calculation.json||
+|templates|node_calculation.json||
+|templates|transit_line_calculation.json||
+|templates|user_class_template.json||
+|transit|extended_transit_assignment_bus.json||
+|transit|extended_transit_assignment_commuter_rail.json||
+|transit|extended_transit_assignment_ferry.json||
+|transit|extended_transit_assignment_light_rail.json||
+|transit|extended_transit_assignment_passenger_ferry.json||
+|transit|transit_fare_dictionary.json||
+|transit|transit_fare_dictionary_old.json||
+|transit|transit_line_definition.json||
+|transit|transit_path_analysis.json||
+|transit|transit_skim_aggregate_matrix_names.json||
+|transit|transit_skim_setup_bus.json||
+|transit|transit_skim_setup_commuter_rail.json||
+|transit|transit_skim_setup_ferry.json||
+|transit|transit_skim_setup_light_rail.json||
+|transit|transit_skim_setup_passenger_ferry.json||
+
+These files are available in the skim_parameters root:
+File|Description|
+|----|------|
+|demand_matrix_dictionary.txt||
+|emme_bank_dimensions.json||
+|skim_template.py||
+|user_classes.json||
+
+## Summaries
+This folder contains files necessary to produce summaries, particularly the various aggregations produced on Daysim outputs.
+
+File|Description|
+|----|------|
+|agg_expressions.csv|Aggregation definitions|
+|geography_lookup.csv|Intermediate calculations to join data by geography|
+|variables.csv|Intermediate variable definitions|
+
+
+## Trucks 
+This directory contains data and settings for the truck model.
+
+|Name|Description|
+|----|-----------|
+|input_skims.txt|
+|truck_distances.ens|
+|truck_matrices.csv|
+
+## VDFs
+Volume-delay functions by time of day.
+
 # Scenario Inputs
-Note that scenario inputs should be stored in a standard location for Soundcast to access when run. Inputs are automatically copied to the Soundcast working directory when a model is run. The input location is specified based on the variables **"main_inputs" folder** and **"scenario_name"** in `input_configuration.py`. 
+Note that scenario inputs should be stored in a standard location for PierceCast to access when run. Inputs are automatically copied to the PierceCast working directory when a model is run. The input location is specified based on the variables **"main_inputs" folder** and **"scenario_name"** in `input_configuration.py`. 
 
 |Name|Description|
 |:----|:-----------|
-|[**bike**](https://github.com/RSGInc/PierceCast/wiki/Inputs#bikes)|Bike model inputs|
 |[**landuse**](https://github.com/RSGInc/PierceCast/wiki/Inputs#landuse)|Landuse inputs|
 |[**networks**](https://github.com/RSGInc/PierceCast/wiki/Inputs#networks)|Network inputs|
-|[**supplemental**](https://github.com/RSGInc/PierceCast/wiki/Inputs#supplemental)|Supplemental model inputs (external and special generators)|
-|[**trucks**](https://github.com/RSGInc/PierceCast/wiki/Inputs#trucks)|Truck model inputs|
 
-
-## Network
-The following table lists the network-related inputs. When Soundcast is run, network data are copied to `inputs\scenario\networks` and include the following files and folders:
+## Networks
+The following table lists the network-related inputs. When PierceCast is run, network data are copied to `inputs\scenario\networks` and include the following files and folders:
 
 ### Files
 |Name|Type| Description|
@@ -80,22 +329,39 @@ Extra attributes are available for each aggregate time of day assignment (AM, PM
 
 Where the value of x corresponds to increasing assignment periods (1: AM, 2: MD, etc.). Each link attribute file contains a set of attributes available in Emme, including information about facility type, county location, corresponding observed count IDs, corridor flags, upslope (for bikes), biek facility types, and tolls.
 
-
-
-
-### fares
+### Fares
 The following table lists input files providing transit fares, by transit zones: 
 
 |File|Description|
 |:----|:------|
-|am_fares_farebox.in| AM off-peak farebox fares (2010 dollars); the structure of the file: origin zone, destination zone, fare($)
-|md_fares_farebox.in| MD off-peak farebox fares (2010 dollars); the structure of the file: origin zone, destination zone, fare($)
-|am_fares_monthly_pass.in| AM peak monthly pass cost (2010 dollars); the structure of the file: origin zone, destination zone, pass cost($)
-|md_fares_monthly_pass.in| MD off-peak monthly pass cost (2010 dollars); the structure of the file: origin zone, destination zone, pass cost($)
+|am_fares_farebox.in| AM off-peak farebox fares (2018 dollars); the structure of the file: origin zone, destination zone, fare($)
+|md_fares_farebox.in| MD off-peak farebox fares (2018 dollars); the structure of the file: origin zone, destination zone, fare($)
+|am_fares_monthly_pass.in| AM peak monthly pass cost (2018 dollars); the structure of the file: origin zone, destination zone, pass cost($)
+|md_fares_monthly_pass.in| MD off-peak monthly pass cost (2018 dollars); the structure of the file: origin zone, destination zone, pass cost($)
 |transit_fare_zones.grt| Transit fare zones: gt1 (seattle ride free), gt2 (seattle), gt3 (king county), gt4 (everett transit), gt5 (snohomish county), gt6 (pierce county), gt7 (kitsap county), gt8 (kitsap - walk to ferry)
 
 ### Roadway
-Emme-formatted transaction file for all network links and nodes, for 5 aggregate assignment periods
+Emme-formatted transaction file for all network links and nodes, for 5 aggregate assignment periods. These files include nodes at the top of the file followed by link information.
+
+|Variable|Description|
+|:----|:------|
+|Type|Flag used to identify links with observed counts or screenlines|
+|Lan|Number of lanes|
+|VDF|Volume delay function type|
+|Data1/ul1|Roadway Capacity in Vehicles per Hour|
+|Data2/ul2|Speed Limit|
+|Data3/ul3|Facility Type|
+
+Facility types are defined as follows:
+|Value|Description|
+|:----|:------|
+|0|Ferry, bike, walk|
+|1|Freeway|
+|2|Expressway|
+|3|Urban 2-way arterials|
+|4|Urban 1-way arterials|
+|5|Centroid connectors|
+|6|Rural 2-way arterials|
 
 ### Shape
 Emme-formatted files that incorporate link geometry for 5 time periods
@@ -109,62 +375,53 @@ Emme-formatted transit line segment information for the 4 time periods in which 
 ### Turns
 Emme-formatted turn transaction files for 5 time periods. 
 
+### Park-and-Ride Nodes (p_r_Nodes.csv)
+
+This file is for park and ride lot/path choice in DaySim. This file is an ASCII delimited file with a header record. 
+
+|Field	        |Valid Values	|Description|
+|:------        | :--------------:| :---------|
+|Node_ID	|1-9999999	|The park-and-ride node ID number; values must be unique positive integers, in ascending order
+|Zone_ID	|1-9999999	|The zone that the lot is associated in; must be a zone ID present in the raw zone file; may be either an internal (destination-eligible zone) or a special park-and-ride zone that allows more accurate zone-to-zone skims for park and ride  
+|xcoord	        |1–9999999	|The x coordinate of the lot, in integer-length units (typically SPF)   
+|ycoord	        |1–9999999	|The y coordinate of the lot, in integer-length units (typically SPF)   
+|capacity	|0–9999999	|The number of parking spaces in the lot. A value of 0 makes the lot unavailable as a choice option, but can be useful for including a lot as a placeholder for future/alternative scenarios   
+|cost	        |0–9999999	|The daily parking cost for the lot, in hundredths of monetary units (typically this is cents)  
+
+Relevant DaySim configuration parameters:
+* RawParkAndRideNodePath  (string file name and path)
+* RawParkAndRidePathDelimiter  (ASCII code, 9=tab, 32=space, 44=comma)
+* ShouldReadParkAndRideNodeSkim (if true, DaySim will get park and ride mode LOS from zone-to-zone skims listed in the Roster, rather than using lot/path choice)
+* MaximumMilesToDriveToParkAndRide (to save run time, a limit on the drive search radius for park-and-ride lot/path choice)
+* MaximumRatioDriveToParkAndRdieVersusDriveToDestination (to save run time and avoid illogical lot choices, a limit on the ratio of the drive access distance to park-and-ride and the drive access distance to the final destination)
+
+### Zone File (TAZIndex.txt)
+This file indicates to DaySim which zone numbers are valid. If there are gaps in the zone numbering (unused zone numbers), then this file is used to set up a mapping from the nominal zone numbers to an internal zone numbering that is used to reduce the amount of memory required to save zone-to-zone skim matrices.
+
+The file is ASCII delimited with a header record.
+
+|Field	        |Valid Values	|Description|
+|:------        | :--------------:| :---------|
+|Zone_ID	|1 – 9999999	|The zone ID number used in the network software that produces skims; values must be unique positive integers, in ascending order.
+|Zone_ordinal	|1 – 9999999	 |A zone index number internal to DaySim, which is mapped to Zone_id; values must be unique positive integers in ascending order; values will generally begin at 1 with no gaps in numbering, although gaps are allowed 
+|Dest_eligible	|0 or 1	|A binary variable indicating whether or not a zone is eligible as a destination in Daysim; zones that are not eligible as destinations include external zones or special park-and-ride lot zones 
+|External	|0 – 99	|This variable was originally used as a binary variable to indicate external zones, but was not used in the DaySim code; it is now used to indicate a district mapping of the zones; including district mapping is optional and only necessary if ODShadowPricing is used or if there are other region-specific variables that are district-based
+|xcoord	|1 – 9999999	|This variable is optional and only needed if transit stop areas are used for transit skims; the x coordinate of the zone centroid, in integer length units (typically SPF)   
+|ycoord	|1 – 9999999	|This variable is optional and only needed if transit stop areas are used for transit skims; the x coordinate of the zone centroid, in integer length units (typically SPF)   
+
+Relevant DaySim configuration parameters include the following:
+* RawZonePath  (string file name and path)
+* RawZoneDelimiter  (ASCII code, 9=tab, 32=space, 44=comma)
+
 ## Land Use
 
-### 2014
+### 2018
 The following table lists land-use inputs for a scenario; in the beginning of a model run, these inputs are copied to corresponding directories. 
 
-The `landuse` subdirectory contains files for accessibility calculations:
-
 |File|Description|
 |:----|:----|
-|distribute_jblm_jobs.csv|File used to distribute jobs across TAZs in the Joint Base Lewis McChord area.
-|parking_costs.csv|Daily and hourly parking costs for parking zones
-|parking_gz.csv|Parking price zone definitions 
 |hh_and_persons.h5|Synthetic person and household data
 |parcels_urbansim.txt|Primary parcel file with all land-use data
-|parcels_military.csv|Military parcel employment in format: parcel_id, taz, employment, x_coord (feet), y_coord (feet)
-|tazdata.in|Zone land-use variables; households by income, employment, group quarter population, college (full-time) enrollment
-|TAZIndex.txt|Lookup for TAZ ID and ordinal value
-
-|File|Description|
-|:----|:----|
-|xtoy.h5|Skims for period x to y hours
-
-### accessibility
-This directory contains input files for parcel accessibility calculations; the accessibility calculations involve generating a buffered parcel file:
-
-|File|Description|
-|:----|:----|
-
-
-In DaySim, it is important to have measures not only of within a particular parcel but also what lies in the area immediately surrounding each parcel. These measures are created by defining a “buffer” area around each parcel and counting what lies inside the buffer. These variables can then be used in DaySim in a way similar to how zonal land use and density variables are used in TAZ-based models, with the advantage that the buffer is defined in exactly the same way for each parcel. The process of calculating buffered variables is called accessibility calculations. 
-
-The buffer variables that DaySim uses include:
-
-* The number of households in the buffer;
-* Employment (number of jobs) in the buffer in various employment sectors;
-* Enrollment in schools in the buffer, segmented by grade schools and colleges;
-* The number of spaces and average price of paid off-street parking in the buffer;
-* The number of transit stops within the buffer (segmented by sub-mode, if relevant);
-* The number of street intersections in the buffer, segmented by 1-node (dead-end or cul-de-sac), 3-node (T-junction), and 4+node intersections
-
-In addition, DaySim also uses the distance from the parcel centroid to the nearest transit stop (by transit sub-mode, if relevant), as well as the distance to the nearest open space area while simulating models.
-
-The accessibility process requires all street network (all_streets_links_2014.csv and all_streets_nodes_2014.csv) inputs to determine parcel to parcel, parcel to intersection and parcel to transit stop distance. The process calculates buffer variables for a parcel by summing landuse variables of all parcels within a certain buffer distance of the particular parcel. The all-street network is generally denser than the EMME highway network. The all-street network can be updated when there are significant changes in the network (more or fewer links). As the accessibility calculations use only link length (distance), the other link or node attributes do not matter. 
-
-### lu_type.csv
-The file contains land-use type definitions:
-
-|Field|Description|
-|:----|:----|
-|description|Land-use description
-|generic_land_use_type_id|Generic land-use ID
-|land_use_name|Land-use type
-|land_use_type_id|Land-use ID
-|unit_name|Unit: building_sqft or parcel_sqft
-
-## DaySim
 
 ### Primary Parcel File (parcels_urbansim.txt)
 
@@ -177,7 +434,7 @@ This file is ASCII delimited with a header record. `Real>=0` indicates a non-neg
 |YCOORD_P	|1-999999999	|The y coordinate of the parcel centroid, in integer length units (typically SPF)  
 |SQFT_P	|0-999999999	|The area of the parcel, in thousands of square-length units (typically sqft, does not need to be an integer)
 |TAZ_P	|1-9999999	|The zone that the parcel is in; must be a valid zone_id in the “zone” file 
-|LUTYPE_P	|0-9999999	|A land-use type value; this variable currently has no mandatory use in the DaySim code and is available for region-specific use 
+|LUTYPE_P	|0-9999999	|A land-use type value; [see this page for variable definitions](https://github.com/RSGInc/PierceCast/wiki/lutype_lookup)
 |HH_P	|Real >=0	|The number of households residing on a parcel 
 |STUGRD_P 	|Real >=0	|The number of grade school (K-8) students enrolled in schools on a parcel 
 |STUHGH_P       |Real >=0	|The number of high school (9-12) students enrolled in schools on a parcel; if this is not available separately, then set to 0 and put the number of K-12 students in stugrd_p
@@ -207,102 +464,6 @@ The accessibility calculations use this parcel file and produce a buffered parce
 * UseShortDistanceCircuityMeasures (set True if circuity measures are available on the parcel file; the NodeToNodeMeasures setting takes precedence over this one)
 * MaximumBlendingDistance (the maximum distance, in miles, to which the short-distance measures are used to adjust zone-to-zone skim-based travel times) 
 
-### Node Index File (node_index_2014.txt)
-This file is ASCII delimited with a header record.
-
-|Field	        |Valid values	|Description|
-|:------        | :--------------:| :---------|
-|ANodeID	|1-9999999	|The ANode ID, from the all-streets network; for efficiency, there should be a node present in the ParcelNode file 
-|FirstRecord	|1-999999999	|The position in the NodeNodeDistances file for the first record with ANodeID as the A node
-|LastRecord	|1-999999999	|The position in the NodeNodeDistances file for the last record with ANodeID as the A node (LastRecord >= FirstRecord)
-
-Relevant DaySim configuration parameters:
-* NodeIndexPath  (string file name and path)
-* NodeIndexDelimiter  (ASCII code, 9=tab, 32=space, 44=comma)
-
-### Node-to-Node Distance File (node_to_node_distance_2014.h5)
-DaySim is designed to take advantage of more accurate distances for short distance on-street trips than are available from the TAZ-to-TAZ road network skims. These more accurate shortest-path node-to-node distances are calculated from an “All Streets Network” which is a network (as the name indicates) that consists of all the streets in the model region. A typical model network would only consist of freeways, expressways, and major and minor arterials.  This coarser network cannot accurately represent the accessibility between small geographies such as parcels. These short distance microzone-level impedances are most important for non-motorized trips such as bike and walk trips. Thus, facilities such a freeways and expressways, freeway ramps, and other facilities that are not available to non-motorized modes are excluded from the all-streets based network path building.  In addition, short driveways (if present) are also typically dropped from the all-streets network in order to reduce the computation burden.  The modified all streets network is then used to generate node-to-node shortest path distance. These short distance impedances are directly used by the Daysim choice models, in conjunction with more typical TAZ-based impedances. 
-
-The node to node distance file needs to be updated only when there are significant changes in the all-street network (more or fewer links). As currently the node-to-node distances are created using based on shortest distance path (link length), the link attributes other than length do not matter. PSRC has a process to generate the distance file, so if an updated all-street network is available, the process can be run and an updated distance file can be generated.
-
-This file is in HDF5 format.
-
-|Field	        |Valid values	|Description|
-|:------        | :--------------:| :---------|
-|ANodeID	|1-9999999	|The ANode ID, from the all-streets network; for efficiency, there should be a node present in the ParcelNode file
-|BNodeID	|1-9999999	|The BNode ID, from the all-streets network; for efficiency, there should be a node present in the ParcelNode file; the file should be sorted first by ANodeID and then by BNodeID within ANodeID
-|Distance	|1-999999999	|The node-node shortest-path distance, in length units (typically feet)  
-
-Relevant DaySim configuration parameters:
-* NodeDistancesPath  (string file name and path)
-* NodeDistancesDelimiter  (ASCII code, 9=tab, 32=space, 44=comma, 0=binary)
-
-### Parcel-to-Nodes File (parcel_nodes_2014.txt)
-This file is ASCII delimited with a header record.
-
-|Field	        |Valid Values	|Description|
-|:------        | :--------------:| :---------|
-|parcelid	|1-9999999	|The parcel ID number; this file must have the same number of records as the raw parcel file, with the parcel IDs in the same order
-|node_id	|1-999999999	|The ID of the nearest all-streets network node; this is an integer that does not need to be unique in this file (two or more parcels may share the same nearest node.)  
-
-Relevant DaySim configuration parameters:
-* RawParcelNodePath  (string file name and path)
-* RawParcelNodeDelimiter  (ASCII code, 9=tab, 32=space, 44=comma)
-
-
-### Park-and-Ride Nodes (p_r_Nodes.csv)
-
-This file is for park and ride lot/path choice in DaySim. This file is an ASCII delimited file with a header record. 
-
-|Field	        |Valid Values	|Description|
-|:------        | :--------------:| :---------|
-|Node_ID	|1-9999999	|The park-and-ride node ID number; values must be unique positive integers, in ascending order
-|Zone_ID	|1-9999999	|The zone that the lot is associated in; must be a zone ID present in the raw zone file; may be either an internal (destination-eligible zone) or a special park-and-ride zone that allows more accurate zone-to-zone skims for park and ride  
-|xcoord	        |1–9999999	|The x coordinate of the lot, in integer-length units (typically SPF)   
-|ycoord	        |1–9999999	|The y coordinate of the lot, in integer-length units (typically SPF)   
-|capacity	|0–9999999	|The number of parking spaces in the lot. A value of 0 makes the lot unavailable as a choice option, but can be useful for including a lot as a placeholder for future/alternative scenarios   
-|cost	        |0–9999999	|The daily parking cost for the lot, in hundredths of monetary units (typically this is cents)  
-
-Relevant DaySim configuration parameters:
-* RawParkAndRideNodePath  (string file name and path)
-* RawParkAndRidePathDelimiter  (ASCII code, 9=tab, 32=space, 44=comma)
-* ShouldReadParkAndRideNodeSkim (if true, DaySim will get park and ride mode LOS from zone-to-zone skims listed in the Roster, rather than using lot/path choice)
-* MaximumMilesToDriveToParkAndRide (to save run time, a limit on the drive search radius for park-and-ride lot/path choice)
-* MaximumRatioDriveToParkAndRdieVersusDriveToDestination (to save run time and avoid illogical lot choices, a limit on the ratio of the drive access distance to park-and-ride and the drive access distance to the final destination)
-
-### IXXI Worker Fractions (psrc_worker_ixxifractions.dat)
-This is a file that DaySim uses for the work location model. This is the file that is used to set the percentage of workers living in each zone that work outside the region and the percentage of jobs in each zone that are filled by workers living outside the region.  DaySim does not select a usual workplace or simulate internal home-work tours for the I-X fraction of workers, and makes the X-I fraction of jobs unavailable as usual work locations for regional residents. Both fractions tend to be larger toward the edges of modeled regions.
-
-The file is an ASCII delimited file with optional header.
-
-|Field	        |Valid Values	|Description|
-|:------        | :--------------:| :---------|
-|Zone_ID	|1-9999999	|The zone ID number; values must be unique positive integers, in ascending order; there must be the same number of records in the same order as in the raw zone file
-|ix_frac	|0.00 – 1.00	|The fraction of workers living in the zone that have a usual work location outside the modeled region (not in a destination-eligible zone)  
-|xi_frac	|0.00 – 1.00	|The fraction of jobs in the zone that are filled by workers living outside of the region (not in a destination-eligible zone)  
-
-The relevant DaySim configuration parameters are:
-* IxxiPath  (string file name and path)
-* IxxiDelimiter  (ASCII code, 9=tab, 32=space, 44=comma)
-* IxxiFirstLineIsHeader (if true, DaySim requires a header record)
-
-### Zone File (TAZIndex.txt)
-This file indicates to DaySim which zone numbers are valid. If there are gaps in the zone numbering (unused zone numbers), then this file is used to set up a mapping from the nominal zone numbers to an internal zone numbering that is used to reduce the amount of memory required to save zone-to-zone skim matrices.
-
-The file is ASCII delimited with a header record.
-
-|Field	        |Valid Values	|Description|
-|:------        | :--------------:| :---------|
-|Zone_ID	|1 – 9999999	|The zone ID number used in the network software that produces skims; values must be unique positive integers, in ascending order.
-|Zone_ordinal	|1 – 9999999	 |A zone index number internal to DaySim, which is mapped to Zone_id; values must be unique positive integers in ascending order; values will generally begin at 1 with no gaps in numbering, although gaps are allowed 
-|Dest_eligible	|0 or 1	|A binary variable indicating whether or not a zone is eligible as a destination in Daysim; zones that are not eligible as destinations include external zones or special park-and-ride lot zones 
-|External	|0 – 99	|This variable was originally used as a binary variable to indicate external zones, but was not used in the DaySim code; it is now used to indicate a district mapping of the zones; including district mapping is optional and only necessary if ODShadowPricing is used or if there are other region-specific variables that are district-based
-|xcoord	|1 – 9999999	|This variable is optional and only needed if transit stop areas are used for transit skims; the x coordinate of the zone centroid, in integer length units (typically SPF)   
-|ycoord	|1 – 9999999	|This variable is optional and only needed if transit stop areas are used for transit skims; the x coordinate of the zone centroid, in integer length units (typically SPF)   
-
-Relevant DaySim configuration parameters include the following:
-* RawZonePath  (string file name and path)
-* RawZoneDelimiter  (ASCII code, 9=tab, 32=space, 44=comma)
 
 ### Synthetic Population (hh_and_persons.h5)
 
@@ -348,6 +509,7 @@ Relevant DaySim configuration parameters:
 |pwtaz	|-1 - 9999999	|Usual work location zone ID; this could be made optional as input as the Parcel file has the parcel-zone correspondence 
 |pwautime	|-1 - 9999999	|The one-way peak auto travel time between the residence and usual work parcels; a real number of minutes, -1 if no usual work location; could be made optional as input, used as output for calibration
 |pwautime	|-1 - 9999999	|The one-way peak auto travel distance between the residence and usual work parcels; a real number of miles, -1 if no usual work location; could be made optional as input, used as output for calibration
+|prace|1- 7 |Person race; see [Person Race Characteristics definitions in table below](https://github.com/RSGInc/PierceCast/wiki/Inputs#person-race-characteristics)|
 |pstyp	|0 - 2	|Worker type (0=non-student, 1=full time student, 2=part time student if known – part-time distinction not used in DaySim code)
 |pspcl	|-1 - 9999999	|Usual school location parcel ID; -1 for none/missing, otherwise must be a valid parcel ID present in the Parcel file 
 |pstaz	|-1 - 9999999	|Usual school location zone ID; this could be optional as input, as the Parcel file has the parcel-zone correspondence  
@@ -366,223 +528,13 @@ Relevant DaySim configuration parameters:
 * RawPersonPath  (string file name and path)
 * RawPersonDelimiter  (ASCII code, 9=tab, 32=space, 44=comma)
 
-### DaySim Roster File (psrc_roster.csv)
-The roster file is a convenient and flexible way to define which skim matrices are used for all modes/path types and level-of-service (LOS) variables for all times of day. 
-
-The file is a CSV file with a header record.
-
-|Field	      |Description|
-|:------      | :---------|
-|#variable	|Skim variable label, as referred to in the DaySim code
-|mode	        |Skim mode label, as referred to in the DaySim code and present in the Roster Combinations file (walk, bike, SOV, HOV2, HOV3, transit, park-and-ride, school-bus, or other)
-|path-type	|Path type label, as refereed to in the DaySim code, and the mode/path type combination must be TRUE in the Roster Combinations file (full-network, no-tolls, local-bus, light-rail, premium-bus, commuter-rail, or ferry)
-|vot-group	|Value of time class, with boundaries set in the properties file; valid values are very-low, low, medium, high, very-high, or all 
-|start-minute	|First minute for which skim applies, in minutes past midnight
-|end-minute	|Last minute for which skim applies, in minutes past midnight; if lower than start-minute, then period spans midnight
-|length	|The “zone” system used for the matrix; “maxzone” uses Zone, “transitstop” uses TransitStopArea, “null” returns a value of 0 instead of reading in a matrix (in which case the “file-type” and “name” columns should also be “null”)|
-|File-type	|The format of the file (text-ij, TransCAD, Cube, Emme, VISUM-binary, HDF5, OMX, BIN, or null)
-|name	|The matrix file name (plus the table name for HDF5 or OMX files); the directory path is assumed to be the same as for the Roster file
-|field	|The matrix number on the file for the particular variable; for “text-ij,” it is the column number; for “Cube,” it is the Cube matrix number
-|transpose	|If TRUE, DaySim will use the transpose of the matrix that is read in; this indicates that the origin and destination zones for the matrix should be “switched” and the transpose should be used 
-|blend-variable	|This is the variable to use for “short-distance blending;” it is only relevant for the walk, bike, and auto modes, but not for transit; in practice, this should always be set as “distance," which is what the DaySim code assumes
-|blend-path-type	|This is the path type to use for “short-distance blending;" if it is set to “null,” then DaySim assumes that the “blend-path-type” is the same as the “path-type” entry on the same row
-|factor	|A factor to be applied to the matrix (e.g., 20 to turn walk distance to time); if null, then factor is 1
-|scaling	|If TRUE, matrix is scaled by 100 before being stored as a 2-byte integer; BIN matrices are assumed to already be scaled
-
-### DaySim Roster Combinations File (psrc-roster.combinations.csv)
-The roster combinations file is used with the Roster file to determine which mode-path type combinations are valid in the Roster file. A “path type” is essentially a “submode” in DaySim, such as tolled versus nontolled networks for auto modes or local bus versus light rail (plus optional bus) networks for transit. The file has columns that enumerate the nine modes used in the current model system (walk, bike, SOV, HOV2, HOV3, transit, park-and-ride, school-bus, and other) and seven rows that enumerate the path types currently used (full-network, no-tolls, local-bus, light-rail, premium-bus, commuter rail, ferry). The cells are TRUE for valid combinations within DaySim and FALSE otherwise.
-
-Here is an example of the file:
-
-|#	        |Walk	|Bike	|SOV	|HOV2	|HOV3	|Transit |Park-and-Ride	|School Bus|Other|
-|---------------|-------|-------|-------|-------|-------|--------|-------|-------|------|
-|Full-Network	|TRUE	|TRUE	|TRUE	|TRUE	|TRUE	|FALSE	 |FALSE	|TRUE	|FALSE
-|No-Tolls	|FALSE	|FALSE	|TRUE	|TRUE	|TRUE	|FALSE	 |FALSE	|FALSE	|FALSE
-|Local-Bus	|FALSE	|FALSE	|FALSE	|FALSE	|FALSE	|TRUE	 |TRUE	|FALSE	|FALSE
-|Light-Rail	|FALSE	|FALSE	|FALSE	|FALSE	|FALSE	|TRUE	 |TRUE	|FALSE	|FALSE
-|Premium-Bus	|FALSE	|FALSE	|FALSE	|FALSE	|FALSE	|TRUE	 |TRUE	|FALSE	|FALSE
-|Commuter-Rail	|FALSE	|FALSE	|FALSE	|FALSE	|FALSE	|TRUE	 |TRUE	|FALSE	|FALSE
-|Ferry	        |FALSE	|FALSE	|FALSE	|FALSE	|FALSE	|TRUE	 |TRUE	|FALSE	|FALSE
-
-### Coefficients
-This directory contains 23 files providing coefficients for different DaySim models. The coefficient files are in *.F12 format and can be edited by the user for calibration purposes.
-
-Here is a list of coefficient files in the directory:
-
-|Coefficient File| Model|
-|----------------|------------|
-|[AutoOwnershipModel_psrcper1.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/AutoOwnershipModel_psrcper1.F12)| Auto ownership model
-|[EscortTourModeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/EscortTourModeModel.F12)| Escort tour mode model
-|[IndividualPersonDayPatternModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/IndividualPersonDayPatternModel.F12)| Individual person day pattern model
-|[IntermediateStopGenerationModel_psrcper1.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/IntermediateStopGenerationModel_psrcper1.F12)|Intermediate stop generation model
-|[IntermediateStopLocationModel_psrcper1.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/IntermediateStopGenerationModel_psrcper1.F12)| Intermediate stop location model
-|[OtherHomeBasedTourModeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/OtherHomeBasedTourModeModel.F12)|Other home based tour mode model
-|[OtherHomeBasedTourTimeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/OtherHomeBasedTourTimeModel.F12)|Other home based tour time model
-|[OtherTourDestinationModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/OtherTourDestinationModel.F12)|Other tour destination model
-|[PayToParkAtWorkplaceModel_psrcper1.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/PayToParkAtWorkplaceModel_psrcper1.F12)|Pay to park at workplace model
-|[PersonExactNumberOfToursModel_psrcper1.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/PersonExactNumberOfToursModel_psrcper1.F12)|Person exact number of tours model
-|[SchoolLocationModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/SchoolLocationModel.F12)|School location model
-|[SchoolTourModeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/SchoolTourModeModel.F12)|School tour mode model
-|[SchoolTourTimeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/SchoolTourTimeModel.F12)|School tour time model
-|[TransitPassOwnershipModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/TransitPassOwnershipModel.F12)|Transit pass ownership model
-|[TripModeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/TripModeModel.F12)|Trip mode model
-|[TripTimeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/TripTimeModel.F12)|Trip time model
-|[WorkbasedSubtourGenerationCoefficients_SACOG-v1.5.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/WorkbasedSubtourGenerationCoefficients_SACOG-v1.5.F12)|Work-based subtour generation model
-|[WorkBasedSubtourModeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/WorkBasedSubtourModeModel.F12)|Work-based subtour mode model
-|[WorkBasedSubtourTimeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/WorkBasedSubtourTimeModel.F12)|Work-based subtour time model
-|[WorkLocationModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/WorkLocationModel.F12)|Work location model
-|[WorkTourDestinationModel_psrcper1.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/WorkTourDestinationModel_psrcper1.F12)|Work tour destination model
-|[WorkTourModeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/WorkTourModeModel.F12)|Work tour mode model
-|[WorkTourTimeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/WorkTourTimeModel.F12)|Work tour time model
-|||
-
-### Shadow Pricing
-This directory contains "shadow_pricing.txt" file. This file, if `should_build_shadow_price` is set to `False`, is used as a starting point for shadow prices in order to obtain stable results. Fixed starting shadow prices is also helpful in replicating an activity-based run with the same inputs. The shadow prices are intermediate outputs of a DaySim run. In absence of initial shadow prices, set `should_build_shadow_price` is to `False` and the model will create shadow prices from scratch. The shadow prices should be built from scratch when the model is run with new sets of inputs. Once a model run produces satisfactory results, the shadow prices from that run can be used as starting shadow prices to future runs get stable results.
-
-Shadow prices are used to constrain employment and school enrollment in a parcel by its actual capacity. In every feedback loop, SoundCast runs three iterations of DaySim with only work and school location choice models to create stable shadow prices. At each iteration of running the work location model, the shadow price for a particular parcel (or the corresponding TAZ if the number of workers in the parcel is smaller than a user-specified threshold) is incremented by an amount equal to `LN(Jobs in the land use data / Workers predicted to work there)*StepSize`, where StepSize is also a user-specified input.  There are other user-specified threshold-values that tell DaySim what is “close enough”, so that it doesn’t try to match everything exactly. 
-
-## Auxiliary Models
-
-### supplemental
-This directory contains inputs used in supplemental models (external, group quarters and special generators).
-
-|Name|Type|Description|
-|:----|:----|:-----------|
-|distribution|Directory|Inputs for supplemental trip distribution (empty)
-|generation|Directory|Inputs for supplemental trip generation
-|trips|Directory|Seed supplemental trips
-|gravity_model.json|File|Gravity model coefficients by purpose, used in calculations of friction factors
-|inc_college_dict.json|File|
-|inc_k12_dict.json|File|
-|inc_size_workers_dict.json|File|
-|inc_veh_dict.json|File|
-|matrix_balancing_spec.json|File|
-|mode_dict.json|File|
-|purp_tod_dict.json|File|
-|time_dict.json|File|
-
-The seed supplemental trips are used when `run_skims_and_paths_seed_trips` is set to `True` in input_configuration.py. In that case, Soundcast used DaySim seed trips and seed supplemental trips to assign an initial demand on the network and create an initial set of skims. The seed supplemental trips can be updated from a previous model run outputs.
-
-
-### bikes
-This directory contains inputs for bike model.
-
-|Name|Description|
-|----|-----------|
-|bike_counts.csv|Bike counts in roadway network in format: inode, jnode, bike facility class, count
-|emme_attr.in|Bike attributes in roadway network in format: inode, jnode, bike facility class, slope
-|bkwt.in|Intermediate output with bike weights for roadway links in format: inode, jnode, bike weight
-
-### trucks
-This directory contains data and settings for the truck model.
-
-|Name|Description|
-|----|-----------|
-|hhemp|Household and employment data by zone
-|trucks.in|Zones with industrial use allowed
-|district19_ga.ens|Zone partions: ga01(Bellevue), ga02(Kirkland), ga03(Redmond), ga04(Bellevue Fringe), ga05(Kirkland Fringe), ga06(Redmond Fringe), ga07(External), ga08(External Stations), ga09(Park and Ride)
-|agshar.in|Agricultural/forestry/fishing employment share in TAZ
-|equipshar.in|Manufacturing (equipment) employment share in TAZ
-|minshar.in|Mining share in TAZ
-|prodshar.in|Manufacturing (products) employment share in TAZ
-|tcushar.in|Transportation/communication/utilities employment share in TAZ
-|whlsshar.in|Wholesale employment share in TAZ
-|const.in|Construction employment in TAZ
-|medium_trucks_ee.in|External-external medium truck trips (2014)
-|medium_trucks_ei.in|External-internal medium truck trips (2014)
-|medium_trucks_ie.in|Internal-external medium truck trips (2014)
-|heavy_trucks_ee.in|External-external heavy truck trips (2014)
-|heavy_trucks_ei.in|External-internal heavy truck trips (2014)
-|heavy_trucks_ie.in|Internal-external heavy truck trips (2014)
-|heavy_trucks_reeb_ee.in|needed?
-|heavy_trucks_reeb_ei.in|needed?
-|heavy_trucks_reeb_ie.in|needed?
-|special_gen_light_trucks.in|Light-truck trips to special generators
-|special_gen_medium_trucks.in|Medium-truck trips to special generators
-|special_gen_heavy_trucks.in|Heavy-truck trips to special generators
-|truck_operating_costs.in|Truck operating cost (cents per mile) by truck type
-|matrix_balancing_spec.txt|Matrix balancing specifications for Emme module
-|matrix_calc_spec.txt|Matrix calculation specifications for Emme module
-|origin_emp_dict.txt|
-|parcels_allowable_lu.txt|
-|truck_emp_dict.txt|
-|truck_gen_calc_dict.txt|
-|truck_matrices_dict.txt|
-|truck_tod_factor_dict.txt|
-|input_skims.txt|
-
-### 4k
-This directory contains truck model inputs based on estimates from the trip-based 4k model.
-
-|File Name|Description|
-|----|------|
-|auto.h5|Trips by four time periods|
-
-### etc
-This directory contains other inputs, such as seed trips for DaySim and survey files for DaySim outputs validation.
-
-|File Name|Description|
-|----|------|
-|daysim_output_seed_trips.h5|Seed trips to use in first iteration of DaySim|
-|survey.h5|Household travel survey for DaySim estimation validation summaries|
-
-## Skim and Assignment
-
-### IntraZonals
-This directory contains files for intrazonal travel time calculations.
-
-|File Name|Description|
-|----|------|
-|destination_tt.in|Terminal times (in minutes) destination/attraction trip end
-|origin_tt.in|Terminal times (in minutes) origin/production trip end
-|taz_acres.in|Zone area in acres
-
-### skim_params
-This directory contains settings for skimming and assignment.
-
-|File Name|Description|
-|----|------|
-|time_of_day.json|
-|time_of_day_crosswalk_ab_4k_dictionary.json|
-|transit_fare_dictionary.json|
-|emme_bank_dimensions.json|
-|matrix_balancing_spec.json|
-|temp_link_Calculation.json|
-|bike_assignment.json|
-|bike_network_setup.json|
-|bike_skim_setup.json|
-|bike_walk_assignment.json|
-|bike_walk_matrix_dict.json|
-|demand_crosswalk_ab_4k_dictionary.json|
-|demand_matrix_dictionary.json|
-|extended_transit_assignment.json|
-|general_attribute_based_skim.json|
-|general_generalized_cost_skim.json|
-|general_path_based_assignment.json|
-|general_path_based_volume.json|
-|intrazonal_dictionary.json|
-|link_calculation.json|
-|matrix_calc_spec.json|
-|matrix_calculation.json|
-|node_calculation.json|
-|tolls.json|
-|transit_line_calculation.json|
-|transit_line_definition.json|
-|transit_segment_calculation.json|
-|transit_skim_aggregate_matrix_names.json|
-|transit_skim_setup.json|
-|truck_model.json|
-|user_classes.json|
-
-### daysim_outputs_seed_trips.h5
-This HDF5 format file contains DaySim seed trips to use in first iteration of DaySim when `run_skims_and_paths_seed_trips` is set to `True` in `input_configuration.py`. This file can be updated using the daysim trip outputs (.h5) from a previous model run. The file contains following data:
-
-|Name|Description|
-|----|------|
-|[Trip](https://github.com/RSGInc/PierceCast/wiki/Outputs#trip-file-_triptsv)|Trips
-|[Tour](https://github.com/RSGInc/PierceCast/wiki/Outputs#tour-file-_tourtsv)|Tours
-|[Person](https://github.com/RSGInc/PierceCast/wiki/Inputs#synthetic-population-hh_and_personsh5)|Persons
-|[PersonDay](https://github.com/RSGInc/PierceCast/wiki/Outputs#person-day-file-_person_daytsv)|Person-day pattern
-|[Household](https://github.com/RSGInc/PierceCast/wiki/Inputs#synthetic-population-hh_and_personsh5)|Households
-|[HouseholdDay](https://github.com/RSGInc/PierceCast/wiki/Outputs#household-day-file-_household_daytsv)|Household-day pattern
-
+#### Person Race Characteristics
+|Value|Description|
+|:----|:-----|
+|1|White alone non-Hispanic|
+|2|Black or African American alone non-Hispanic|
+|3|Asian alone non-Hispanic|
+|4|Some Other Race alone non-Hispanic|
+|5|Two or More Races non-Hispanic|
+|6|White Hispanic|
+|7|Non-white Hispanic

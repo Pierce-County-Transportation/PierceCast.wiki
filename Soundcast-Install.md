@@ -4,10 +4,10 @@ The following steps must be performed before PierceCast can be run. This procedu
 
 * Windows-based operating system
 * 12 or more logical processors
-* 32 or more GB RAM
-* 130 GB hard disk space
+* 128 or more GB RAM
+* 150 GB hard disk space
 
-PierceCast runs models on in-house and cloud servers. Local servers are configured with Windows Server 2012, 32 GB RAM, and have two sockets, each with 12 cores, for a total of 24 logical processors. The two processors are Intel Xeon E5-2643 V3 @3.40 GHZ. 
+Pierce County runs models on in-house and cloud servers. Local servers are configured with Windows and have 128 GB RAM, with Intel Xeon E5-2690V4 processors @2.60 GHZ. 
 
 Cloud servers are provided by AWS, which allow scalable machine power. An ideal AWS machine is "z1d-6xlarge," which provides 32 virtual CPUs and allows up to 244 GB of memory, at a cost of $3.60/hour (as of fall 2018). Lower-powered machines (such as c5.4xlarge [16 CPUs, 32 GB of memory, at $1.42/hour] have also been used, with a somewhat slower run time.
 
@@ -22,32 +22,33 @@ Download the code base as a [ZIP file](https://github.com/RSGInc/PierceCast/arch
 Download the code base as a [ZIP file](https://github.com/RSGInc/PierceCastScenarioInputs/archive/refs/heads/master.zip), or use a [Git GUI or command line utility](https://git-for-windows.github.io/). This repository is in the Git Large File Storage format. It will need git LFS that can be downloaded from [here](https://git-lfs.github.com/). Please follow the instructions listed on the [Git Page](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage) to install Git LFS. For the setup purposes we will assume that the scenario inputs repository is downloaded in  `C:\users\jane\piercecast_test\piercecastscenarioinputs-master` directory.
 
 ## Virtual Environment Setup
-PierceCast is designed to run in a virtual environment, which maintains a consistent set of Python library versions separate from other Python installations. To setup a new virtual environment for PierceCast on a new machine:
+PierceCast is designed to run in a virtual environment, which maintains a consistent set of Python library versions separate from other Python installations. Due to library dependency issues, two virtual environments are used for different purposes. To setup a new virtual environment for PierceCast on a new machine:
 
-* Download and install the Anaconda python library set. Here is a download [link to install Python 3.7.10 Anaconda version 2020.07](https://repo.anaconda.com/archive/Anaconda3-2020.07-Windows-x86_64.exe) for PierceCast. Here is a link to the page that contains [all the Anaconda versions](https://repo.continuum.io/archive/) in case you need them. 
+* Download and install the Anaconda python library set. Here is a download [link to install Python 3 Anaconda version 2021.11](https://repo.anaconda.com/archive/Anaconda3-2021.11-Windows-x86_64.exe) for PierceCast. Here is a link to the page that contains [all the Anaconda versions](https://repo.continuum.io/archive/) in case you need them. 
 
 
     * When prompted: 
-         * Install for "Just Me" to avoid admin issues 
+         * Install for single user only to avoid admin issues 
          * The default install path is long. You may prefer to change it to a simpler path like `C:/Anaconda`
-         * Add Anaconda to the PATH and register Anaconda as default Python 2.7
-
+         * Add Anaconda to the PATH and register Anaconda as default Python 3.8
+    
 * After installed, open an Anaconda prompt and navigate to the downloaded/cloned [PierceCast repository](https://github.com/RSGInc/PierceCast). (e.g., `cd C:\users\jane\piercecast_test\piercecast-dev`)
-* **NOTE 9.27.19**: the virtual environment install file included in PierceCast Dev (inputs\model-spec.yml) is out of date and may not install properly. [Please update the file from this link](https://github.com/RSGInc/PierceCast/blob/dev/inputs/model-spec.yml) before running the following step. The text can be copied or the entire YML file can be downloaded to replace the version from Dev. 
-* Run the following command to build a virtual environment called "model" for running PierceCast:
-    `conda env create -n model -f inputs\model-spec.yml`
-* Run the following command to build a virtual environment called "summary" for running PierceCast validation notebooks:
-    `conda env create -n summary -f inputs\summary-spec.yml`
-* This could take several minutes. If you need to uninstall the "model" environment at any point, you can use the command: `conda env remove -n model`. Similarly the "summary" environment can be uninstalled at any point by using the command: `conda env remove -n summary`.
+* Run the following command to build a virtual environment called "model_py3" for running PierceCast:
+    `conda env create -f inputs\environment.yml`
+* This could take several minutes. If you need to uninstall the "model_py3" environment at any point, you can use the command: `conda env remove -n model_py3`
 * This newly-created virtual environment *must be activated* to run PierceCast. To activate it run:
-    **`conda activate model`**
-* After activating the "model" environment, type **conda install xlrd** to install one more library.
+    **`activate model_py3`**
 * **Every time a new prompt is opened, the virtual environment must be activated as above.** This ensures that Python is using the correct set of libraries to run PierceCast. 
+* Run the following command to build a virtual environment called "summary" for running PierceCast summaries:
+    `conda env create -f inputs\summary.yml`
+* PierceCast will automatically switch between these two environments as necessary. 
 
 ## Emme Setup
+The current version of PierceCast (v3.0 and later) relies on Python 3, and thus requires a Python 3 based version of Emme. PSRC uses Emme version 4.5.1.1. All future releases of Emme will use Python 3 so more recent releases should work as well.
+
 After installing Anaconda, change Emme's settings to use the Anaconda installation by default. Otherwise, scripts that interact with Emme will use another Python install without the necessary libraries. To change the Python version used by Emme, select Tools (from the main taskbar) and click 'Application Options'. 
 
-Under the Modeller tab, replace the "Python path" field with the path to your Anaconda virutal environment. The virtual environment is always stored in the `env\model` directory of the Anaconda install. For instance, if Anaconda is installed at `C:\Anaconda`, the virtual environment path is `C:\Anaconda\env\model`. 
+Under the Modeller tab, replace the "Python path" field with the path to your Anaconda virtual environment. The virtual environment is always stored in the `env\model_py3` directory of the Anaconda install. For instance, if Anaconda is installed at `C:\Anaconda`, the virtual environment path is `C:\Anaconda\env\model_py3`. 
 
 Click "Apply" and "Install Modeller Package". If installed properly, the button should change to "Update Modeller Package." This process is copying a path file to redirect your Anaconda library to search for libraries in the Emme install when not found in Anaconda. 
 
@@ -56,16 +57,24 @@ Additionally, it's recommended to change the following paths for Toolboxes in th
     - %<$ProjectPath>%\standard.mtbx
     - %<$EmmePath>%\toolboxes\manual.mtbx
 
-To check that Emme is working properly for the "model" environment, open an Emme Shell and try the following commands:
+To check that Emme is working properly for the "model" environment, open an Anaconda prompt and try the following commands:
 
 ```python
- > activate model
- > python
- >>> import inro
- >>> import inro.emme.desktop.app
+     > activate model_py3
+     > python
+     >>> import inro
+     >>> import inro.emme.desktop.app
 ```
 
-These commands import Inro's Python libraries into the "model" enviornment; if all is well, there should be no error messages.
+These commands import Inro's Python libraries into the "model" environment; if all is well, there should be no error messages. 
+
+## Set up Environment Variables
+Since we are using an Anaconda install with out own libraries for PierceCast, some additional steps may be required to avoid conflicts with Emme's Python libraries. If you are having issues opening the Modeller GUI or experiencing any issues related to Modeller (but can import INRO libraries), the issue is likely with the environment variable definitions. 
+
+Best practice is to do the following after the above steps are complete. 
+- add the sub-folder `Library\bin` of the model_py3 environment's folder to the system PATH environment variables (under System Properties -> Environment Variables)
+- for example, if the Anaconda environment is installed in this folder `C:\Anaconda\env\model_py3`, add the following to the PATH variable: `C:\Anaconda\env\model_py3\Library\bin`
+- Make sure this is at the top of the list of system environment variables.
 
 ## .NET Framework
 

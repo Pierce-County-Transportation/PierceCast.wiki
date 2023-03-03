@@ -1,4 +1,4 @@
-# NEEDS UPDATE
+
 
 External trip making in PierceCast consists of three distinct trip types:
 

@@ -1,5 +1,5 @@
 # PierceCast User's Guide
-The wiki describes the basic theory and process to use Soundcast for travel modeling applications. [Click here to download the latest code and inputs](https://github.com/RSGInc/PierceCast/releases/tag/v2.1.1). PierceCast model is the SoundCast model that emphasizes Pierce County region.
+The wiki describes the basic theory and process to use PierceCast for travel modeling applications. [Click here to download the latest code and inputs](https://github.com/RSGInc/PierceCast/releases/tag/v2.1.1). PierceCast model is the SoundCast model that emphasizes Pierce County region.
 
 ### Model Design
 - [Overview](https://github.com/RSGInc/PierceCast/wiki/Overview)
@@ -20,7 +20,7 @@ The wiki describes the basic theory and process to use Soundcast for travel mode
 - Cloud Information
 - Troubleshooting
 
-### Model Directory [Need Review]
+### Model Directory
 - [Root](https://github.com/RSGInc/PierceCast/wiki/Root-Directory)
 - [Inputs](https://github.com/RSGInc/PierceCast/wiki/Inputs)
 - [Scripts](https://github.com/RSGInc/PierceCast/wiki/Scripts)
