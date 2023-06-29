@@ -11,9 +11,9 @@ The wiki describes the basic theory and process to use PierceCast for travel mod
     - Overview Presentation
     - Design Presenation
 ### [Model Use](https://github.com/RSGInc/PierceCast/wiki#model-use)
-- [Install](https://github.com/RSGInc/PierceCast/wiki/Soundcast-Install)
+- [Install](https://github.com/RSGInc/PierceCast/wiki/PierceCast-Install)
 - [Setup](https://github.com/RSGInc/PierceCast/wiki/Setup)
-- [Run](https://github.com/RSGInc/PierceCast/wiki/Running-Soundcast)
+- [Run](https://github.com/RSGInc/PierceCast/wiki/Running-PierceCast)
 - [Interpret Results](https://github.com/RSGInc/PierceCast/wiki/Model-Results)
 - [Python Tips for Working with Data](https://github.com/RSGInc/PierceCast/wiki/Python-Tips-for-Working-with-Soundcast-Data)
 - Make Special Summaries
