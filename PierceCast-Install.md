@@ -19,7 +19,7 @@ Download the code base as a [ZIP file](https://github.com/RSGInc/PierceCast/arch
 
 ## Clone PierceCastScenarioInputs Repository
 
-Download the code base as a [ZIP file](https://github.com/RSGInc/PierceCastScenarioInputs/archive/refs/heads/master.zip), or use a [Git GUI or command line utility](https://git-for-windows.github.io/). This repository is in the Git Large File Storage format. It will need git LFS that can be downloaded from [here](https://git-lfs.github.com/). Please follow the instructions listed on the [Git Page](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage) to install Git LFS. For the setup purposes we will assume that the scenario inputs repository is downloaded in  `C:\users\jane\piercecast_test\piercecastscenarioinputs-master` directory.
+Use a [Git GUI or command line utility](https://git-for-windows.github.io/). This repository is in the Git Large File Storage format. It will need git LFS that can be downloaded from [here](https://git-lfs.github.com/). Please follow the instructions listed on the [Git Page](https://docs.github.com/en/repositories/working-with-files/managing-large-files/installing-git-large-file-storage) to install Git LFS. For the setup purposes we will assume that the scenario inputs repository is downloaded in  `C:\users\jane\piercecast_test\piercecastscenarioinputs-master` directory.
 
 ## Virtual Environment Setup
 PierceCast is designed to run in a virtual environment, which maintains a consistent set of Python library versions separate from other Python installations. Due to library dependency issues, two virtual environments are used for different purposes. To setup a new virtual environment for PierceCast on a new machine:
