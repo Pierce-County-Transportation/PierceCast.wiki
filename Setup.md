@@ -78,4 +78,4 @@ These components may be run or skipped individually, as defined by parameters in
 
 
 -----
-### ----> Next Step: [Run](https://github.com/RSGInc/PierceCast/wiki/Running-Soundcast)
+### ----> Next Step: [Run](https://github.com/RSGInc/PierceCast/wiki/Running-PierceCast)
