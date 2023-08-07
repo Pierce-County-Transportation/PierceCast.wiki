@@ -34,13 +34,13 @@ PierceCast is designed to run in a virtual environment, which maintains a consis
     
 * After installed, open an Anaconda prompt and navigate to the downloaded/cloned [PierceCast repository](https://github.com/RSGInc/PierceCast). (e.g., `cd C:\users\jane\piercecast_test\piercecast-dev`)
 * Run the following command to build a virtual environment called "model_py3" for running PierceCast:
-    `conda env create -f inputs\environment.yml`
+    `conda env create -f inputs\model-spec.yml`
 * This could take several minutes. If you need to uninstall the "model_py3" environment at any point, you can use the command: `conda env remove -n model_py3`
 * This newly-created virtual environment *must be activated* to run PierceCast. To activate it run:
     **`activate model_py3`**
 * **Every time a new prompt is opened, the virtual environment must be activated as above.** This ensures that Python is using the correct set of libraries to run PierceCast. 
 * Run the following command to build a virtual environment called "summary" for running PierceCast summaries:
-    `conda env create -f inputs\summary.yml`
+    `conda env create -f inputs\summary-spec.yml`
 * PierceCast will automatically switch between these two environments as necessary. 
 
 ## Emme Setup

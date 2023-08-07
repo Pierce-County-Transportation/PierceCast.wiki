@@ -1,6 +1,25 @@
 ## Scenario Input Files
 The [PierceCast Scenario Inputs](https://github.com/RSGInc/PierceCastScenarioInputs) contains scenario inputs to the PierceCast model. For the setup purposes we will assume that the respository is downloaded to  `C:\users\jane\piercecast_test\piercecastscenarioinputs-master` folder.
 
+Inputs are made available in hierarchy by year for land use and network inputs. This allows the user to specify various alternatives for each year, and allows a combination of different land use and network combinations. In the provided 2018 input data the directory structure is as follows:
+
+* v3.0.0
+   * **base_year**
+        * 2018
+            * all base year inputs for 2018. 
+    * **db**
+         * this single database file contains data for multiple years. Data is filtered based on the specified model year  
+    * **landuse**
+         * 2018
+            * land_use_2018
+               * all land use data corresponding to year 2018 and the base v3.0 policies
+     * **networks**
+         * 2018
+            * networks_2018
+                * all network data corresponding to year 2018 and the RTP assumptions
+
+Note that in the zipped input folder an additional folder called "install" is included, which contains the latest Anaconda environment install files.
+
 ## Input Configuration
 The primary control configuration for typical runs is the [input_configuration.py](https://github.com/RSGInc/PierceCast/blob/dev/input_configuration.py) file in the root directory of the PierceCast repository. This file should be updated to identify the location of model inputs prior to running. 
 
@@ -28,7 +47,6 @@ These components may be run or skipped individually, as defined by parameters in
 |----|----|----|
 |model_year|'2018|Model year used to look up year-specific inputs|
 |base_year|'2018'|Should be always be 2018 regardless of scenario, unless using another base year|
-|model_year|'2018'| Model year used to look up year-specific inputs              |
 |soundcast_inputs_dir|'C:/users/jane/piercecast_test/piercecastscenarioinputs-master/inputs'|top-level location of input directory|
 |landuse_inputs|'land_use_2018'| folder name for land use inputs nested within scenario inputs directory |
 |network_inputs|'networks_2018'| folder name for network inputs nested within scenario inputs directory |

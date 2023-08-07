@@ -129,6 +129,24 @@ Four travel attributes are skimmed for every highway vehicle class: travel time 
 |metrk	 |Medium Trucks               | x|	x|	x|	x|
 |hvtrk	 |Heavy Trucks                |	x|	x|	x|	x|
 
+The table below shows the availabiltiy of type of skims by time period from highway assignments.
+
+|Period|Start Time| End Time|Label |Time(t)|Distance(d)|Cost(c)|Generalized Cost(g)|
+|:-----|:----|:------|:------|----|----|-----|------|
+|AM|5:00 a.m.| 6:00 a.m.| 5to6|        x|	 |	x|	
+|AM|6:00 a.m.| 7:00 a.m.| 6to7|        x|	 |	x|	
+|AM|7:00 a.m.| 8:00 a.m.| 7to8|        x|	x|	x|	x|
+|AM|8:00 a.m.| 9:00 a.m.| 8to9|        x|	 |	x|	
+|Mid-Day|9:00 a.m.| 10:00 a.m.| 9to10| x|	 |	x|	
+|Mid-Day|10:00 a.m.| 2:00 p.m.| 10to14|x|	 |	x|		
+|Mid-Day|2:00 p.m.| 3:00 p.m.| 14to15| x|	 |	x|	
+|Mid-Day|3:00 p.m.| 4:00 p.m.| 15to16| x|	 |	x|	
+|PM|4:00 p.m.| 5:00 p.m.| 16to17|      x|	 |	x|	
+|PM|5:00 p.m.| 6:00 p.m.| 17to18|      x|	x|	x|	x|
+|Evening|6:00 p.m.| 8:00 p.m.| 18to20| x|	 |	x|	 |
+|Off-Peak|8:00 p.m.| 5:00 a.m.| 20to5| x|	 |	x|	 |
+
+
 Note:
 * Travel time (t) and cost (c) skims are produced for all four time periods
 * Distance (d) and generalized cost (g) skims are produced only for the AM and PM time periods
