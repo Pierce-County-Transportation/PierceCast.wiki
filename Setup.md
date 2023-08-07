@@ -18,14 +18,12 @@ Inputs are made available in hierarchy by year for land use and network inputs. 
             * networks_2018
                 * all network data corresponding to year 2018 and the RTP assumptions
 
-Note that in the zipped input folder an additional folder called "install" is included, which contains the latest Anaconda environment install files.
-
 ## Input Configuration
 The primary control configuration for typical runs is the [input_configuration.py](https://github.com/RSGInc/PierceCast/blob/dev/input_configuration.py) file in the root directory of the PierceCast repository. This file should be updated to identify the location of model inputs prior to running. 
 
 ### Input Paths
 Near the top of input_configuration.py, ensure that following parameters are accurate and point to the proper input set. 
-Update the `soundcast_inputs_dir` with the path where the PierceCast scenario inputs were downloaded.
+Update the `soundcast_inputs_dir` with the path (with forward slashes) where the PierceCast scenario inputs were downloaded.
 
     model_year = '2018'
     base_year = '2018'
