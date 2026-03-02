@@ -164,7 +164,7 @@ Transit skims are produced for all four time periods (except transit fare which 
 |ivtwa	|Actual IVTs all modes
 |mfafarbx |Transit fare (generated only for AM period)
 
-*Transit sub-modes: local bus (b), express bus (p), commuter rail (c), light rail (r), and passenger ferry (f)
+*Transit sub-modes: local bus (b), passenger ferry (p), commuter rail (c), light rail (r), and ferry (f)
 
 ## Other
 The model also produces travel time skims for bike and walk modes. The skims are produced only for the AM period and are shown in the following table.

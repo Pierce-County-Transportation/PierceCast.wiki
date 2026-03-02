@@ -9,5 +9,9 @@ Next to the cursor, you should see "(model_py3)" indicating your virtual environ
 
 Sit back and relax. Run times are about 22 hours on Pierce County servers. 
 
+To run a single assignment in PierceCast model please follow th instructions on [Running PierceCast Single Assignment](https://github.com/RSGInc/PierceCast/wiki/Running-PierceCast-Single-Assignment)
+
+To run a select link analysis in PierceCast model please follow the instructions on [Select Link Analysis in PierceCast](https://github.com/RSGInc/PierceCast/wiki/Select-Link-Analysis-PierceCast).
+
 ----
 ### Next Step: [Interpret Results](https://github.com/RSGInc/PierceCast/wiki/Model-Results)
