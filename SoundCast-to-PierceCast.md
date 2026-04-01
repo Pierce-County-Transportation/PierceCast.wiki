@@ -52,7 +52,7 @@ Here is a list of the scripts available in the folder:
 
 |Setting|Value|Description|
 |----------|---------|------|
-|wd| r"E:/projects/clients/PierceCounty/GitHub/PierceCastScenarioInputs/inputs/landuse/2018/land_use_2018"|Working directory that contains PopSyn input files
+|wd| r"E:/projects/clients/PierceCounty/GitHub/PierceCastScenarioInputs/inputs/landuse/2023/land_use_2023"|Working directory that contains PopSyn input files
 |popsynFileName| "hh_and_persons.h5"|Synthetic population file name
 |xwalkFile| r"data/psrcprcl_pctaz.csv"|SoundCast parcel to PierceCast zones correspondence in the `data` folder of the script
 
