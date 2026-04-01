@@ -33,20 +33,20 @@ Here is a list of the scripts available in the folder:
 **Outputs:** The converted data files are produced in the working directory (`wd`) with "_pc" appended to input file names.
 
 ## psrc2pc_parcel.py
-**Objective:** This script updates zones in primary parcel file: `inputs/scenario/landuse/parcels_urbansim.txt`
+**Objective:** Converts the TAZ assignments in a parcel file from PSRC to Pierce County using a crosswalk, and outputs an updated parcel file.
 
 **Settings:** The user needs to update the following settings before running the script:
 
 |Setting|Value|Description|
 |----------|---------|------|
-|wd|r"E:/projects/clients/PierceCounty/GitHub/PierceCastScenarioInputs/inputs/landuse/2018/land_use_2018"|Working directory containing the primary parcel file; this should be directory with SoundCast data file
+|wd|r"E:/projects/clients/PierceCounty/GitHub/PierceCastScenarioInputs/inputs/landuse/2023/land_use_2023"|Working directory containing the primary parcel file; this should be directory with SoundCast data file
 |parcel_file| 'parcels_urbansim.txt'|Primary parcel file name
 |parcel_pc_taz_file| r"data/psrcprcl_pctaz.csv"|SoundCast parcel to PierceCast zones correspondence in the `data` folder of the script
 
 **Outputs:** The converted data file is produced in the working directory (`wd`) with "_pc" appended to file name.
 
 ## psrc2pc_hhs.py
-**Objective:** This script updates household zone in synthetic population: `inputs/scenario/landuse/hh_and_person.h5`.
+**Objective:** Updates household and person records in a synthetic population HDF5 file, assigning Pierce County TAZs to households using a parcel-to-TAZ crosswalk.
 
 **Settings:** Update the following settings before running the script:
 
@@ -72,37 +72,31 @@ Here is a list of the scripts available in the folder:
 
 **Outputs:** The converted data files are produced in the working directory (`wd`) with "_pc" appended to file names. The `destination_tt_pc.in` file may write quotes around values in the first column. To correct this, open the file in a text editor and replace `" all"` with ` all` (space should be present before the text).
 
-## psrc2pc_fares.py
-**Objective:** This script updates the zones for which transit fares are listed: `inputs/scenario/networks/fares`: `transit_fare_zones.ens`
-
-**Settings:** Update the following settings before running the script:
-
-|Setting|Value|Description|
-|----------|---------|------|
-|wd |r'E:\projects\clients\PierceCounty\GitHub\PierceCastScenarioInputs\inputs\networks\2018\networks_2018\fares'|Working directory that contains transit fares files
-|fares_file |r'transit_fare_zones.ens'|Name of the SoundCast transit fare file
-|pc_psrc_taz |r'data/psrctaz_pctaz.csv'|SoundCast to PierceCast zones correspondence in the `data` folder of the script
-
-**Outputs:** The converted data files are produced in the working directory (`wd`) with "_pc" appended to file names.
-
 ## psrc2pc_db_inputs.py
 **Objective:** This script updates the SoundCast zones to PierceCast zones in model inputs and optionally validation dataset (traffic counts and screenline counts): `inputs/db/soundcast_inputs.db`
 
 **Dataset:** Following is a list of model inputs dataset in the `soundcast_inputs.db` database where the zone information is updated
 
 * *enlisted_personnel*
-* *external_nonwork*
 * *external_trip_distribution*
 * *group_quarters*
 * *heavy_trucks*
 * *jblm_trips*
+* *parcel_2023_geography*
 * *parking_zones*
 * *psrc_zones*
 * *seatac*
 * *special_generators*
 * *taz_geography*
 
+For intermediate model years that are not present in the dataset, for e.g. 2044
+
+* *parking_costs*
+* *start_emission_rates_by_veh_type*
+* *running_emission_rates_by_veh_type*
+
 Optionally:
+
 * *daily_counts*
 * *hourly_counts*
 * *observed_screenline_volumes*
@@ -116,6 +110,76 @@ Optionally:
 |pc_psrc_taz |r'data/psrctaz_pctaz.csv'|SoundCast to PierceCast zones correspondence in the `data` folder of the script
 |pc_psrc_prcl |r'data/psrcprcl_pctaz.csv'|SoundCast parcels to PierceCast zones correspondence in the `data` folder of the script
 |enlisted_personnel |r'data/enlisted_personnel_pc.csv'|The enlisted personnel file in PierceCast zone system
+
+**Outputs:** The converted data files are produced in the working directory (`wd`) with "_pc" appended to file names.
+
+
+## Data Directory File Samples
+
+Below are the first few records of each file in the `data` directory for reference:
+
+### enlisted_personnel_pc.csv
+```
+w_geocode,Base,Zone,ParcelID,year,military_jobs
+5.3e+14,Sand Point,1688,15959,2000,10
+5.3e+14,Sand Point,1688,15959,2000,10
+5.3e+14,Sand Point,1688,15959,2000,10
+5.3e+14,Sand Point,1688,15959,2000,10
+5.3e+14,Sand Point,1688,15959,2000,10
+```
+
+### psrcprcl_pctaz.csv
+```
+ParcelID,TAZ_PC
+1,2601
+2,2600
+3,2600
+4,2600
+5,2600
+```
+
+### psrctaz_pctaz.csv
+```
+taz_pc,taz_psrc,pctshare
+1,3159,1
+2,3161,0.4601061295007293
+3,3167,0.3953746105782052
+4,3225,1
+5,3226,1
+```
+
+### traffic_counts_hourly_pc_new.csv
+```
+countid,hour,vehicles
+777806,0,900
+777806,1,584
+777806,2,498
+777806,3,445
+777806,4,604
+```
+
+### traffic_counts_pc_new.csv
+```
+countid,screenlineid,Screenline,AADT
+7,107,,62000
+8,107,,62000
+16,90,,61000
+19,114,,69000
+43,125,,84500
+```
+___________________________________________
+# _**No Longer Needed**_
+___________________________________________
+## psrc2pc_fares.py
+**Objective:** This script updates the zones for which transit fares are listed: `inputs/scenario/networks/fares`: `transit_fare_zones.ens`
+
+**Settings:** Update the following settings before running the script:
+
+|Setting|Value|Description|
+|----------|---------|------|
+|wd |r'E:\projects\clients\PierceCounty\GitHub\PierceCastScenarioInputs\inputs\networks\2018\networks_2018\fares'|Working directory that contains transit fares files
+|fares_file |r'transit_fare_zones.ens'|Name of the SoundCast transit fare file
+|pc_psrc_taz |r'data/psrctaz_pctaz.csv'|SoundCast to PierceCast zones correspondence in the `data` folder of the script
 
 **Outputs:** The converted data files are produced in the working directory (`wd`) with "_pc" appended to file names.
 
