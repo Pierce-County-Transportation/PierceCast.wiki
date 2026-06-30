@@ -30,6 +30,7 @@ The wiki describes the basic theory and process to use PierceCast for travel mod
 - Older Calibration
 ### Utilities
 - [[SoundCast to PierceCast]]
+- [[Activate a Dummy Zone]]
 ### Release Notes
 - Notes on Latest Code and Inputs
 ### Project Management
