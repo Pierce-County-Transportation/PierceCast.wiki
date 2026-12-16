@@ -1,14 +1,14 @@
 The latest model inputs are available on Github.
-* [Download 2018 PierceCast Scenario Inputs](https://github.com/RSGInc/PierceCastScenarioInputs)  (5.17 GB)
+* [Download 2018 PierceCast Scenario Inputs](https://github.com/Pierce-County-Transportation/PierceCastScenarioInputs)  (5.17 GB)
 * [Download 2040 PierceCast Inputs] (1.8 GB)
 
 
 The following table lists the directories and files in the `inputs` folder under the model directory root. Inputs are separated into the following directories:
 
-* [**base_year**](https://github.com/RSGInc/PierceCast/wiki/Inputs#base-year-inputs): standard inputs that are updated only when the base year is adjusted. The current base year is 2018. Some future inputs pivot off base year data, using annualized growth (e.g., external trips). These change only when new model release versions are issues. These inputs are external data provided by PSRC.
-* [**db**](https://github.com/RSGInc/PierceCast/wiki/Inputs#database-db-inputs): sqlite database containing a variety of standard inputs and validation data. This will be included in any standard input data provided by PSRC and Pierce County. 
-* [**model**](https://github.com/RSGInc/PierceCast/wiki/Inputs#model-inputs): model assumptions like coefficient values, parameters, and lookup tables. These generally do not change across model years and scenarios and are part of the PierceCast codebase on GitHub.
-* [**scenario**](https://github.com/RSGInc/PierceCast/wiki/Inputs#scenario-inputs): when a model run is started, a scenario folder is generated and populated with inputs copied from a location as specified in the input_configuration file. (This folder does not show up before initiating a model run.) Inputs in this folder are scenario specific and include network and various land use data. These inputs are external data provided by PSRC and Pierce County.
+* [**base_year**](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#base-year-inputs): standard inputs that are updated only when the base year is adjusted. The current base year is 2018. Some future inputs pivot off base year data, using annualized growth (e.g., external trips). These change only when new model release versions are issues. These inputs are external data provided by PSRC.
+* [**db**](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#database-db-inputs): sqlite database containing a variety of standard inputs and validation data. This will be included in any standard input data provided by PSRC and Pierce County. 
+* [**model**](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#model-inputs): model assumptions like coefficient values, parameters, and lookup tables. These generally do not change across model years and scenarios and are part of the PierceCast codebase on GitHub.
+* [**scenario**](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#scenario-inputs): when a model run is started, a scenario folder is generated and populated with inputs copied from a location as specified in the input_configuration file. (This folder does not show up before initiating a model run.) Inputs in this folder are scenario specific and include network and various land use data. These inputs are external data provided by PSRC and Pierce County.
 
 This folder also contains 2 Anaconda virtual environment templates (stored on GitHub) to be used on initial setup of PierceCast. 
 * environment.yml
@@ -23,9 +23,9 @@ The following details discuss the 4 input categories mentioned above in more det
 |all_streets_links.csv|All street network links in format: from_node, to_node, length
 |all_streets_nodes.csv|All street nodes in format: node_id, x_coord (feet), y_coord (feet)
 |enlisted_personnel.csv|Zonal count of military personel|
-|[node_index_2018.txt](https://github.com/RSGInc/PierceCast/wiki/Inputs#node-index-file-node_index_2018txt)|Node index file|
-|[node_to_node_distance_2018.h5](https://github.com/RSGInc/PierceCast/wiki/Inputs#node-to-node-distance-file-node_to_node_distance_2018h5)|Pre-computed distances between all-streets network nodes|
-|[parcel_nodes_2018.txt](https://github.com/RSGInc/PierceCast/wiki/Inputs#parcel-to-nodes-file-parcel_nodes_2018txt)|Nearest all-street nodes for parcels|
+|[node_index_2018.txt](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#node-index-file-node_index_2018txt)|Node index file|
+|[node_to_node_distance_2018.h5](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#node-to-node-distance-file-node_to_node_distance_2018h5)|Pre-computed distances between all-streets network nodes|
+|[parcel_nodes_2018.txt](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#parcel-to-nodes-file-parcel_nodes_2018txt)|Nearest all-street nodes for parcels|
 |survey|2017/2019 combined survey records used for validation and summaries|
 
 
@@ -129,14 +129,14 @@ This sqlite database contains data that generally should not be updated by users
 
 |Name|Description|
 |:----|:-----------|
-|[**coefficients**](https://github.com/RSGInc/PierceCast/wiki/Inputs#coefficients)|DaySim coefficient files|
-|[**intrazonals**](https://github.com/RSGInc/PierceCast/wiki/Inputs#intrazonals)|Input files for intrazonal travel time calculations|
+|[**coefficients**](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#coefficients)|DaySim coefficient files|
+|[**intrazonals**](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#intrazonals)|Input files for intrazonal travel time calculations|
 |lookup|land use lookup tables for land use types|
-|[**roster**](https://github.com/RSGInc/PierceCast/wiki/Inputs/#roster)|Daysim roster files|
-|[**skim_parameters**](https://github.com/RSGInc/PierceCast/wiki/Inputs#skim-params)|Parameter settings for skimming and assignment|
-|[**summaries**](https://github.com/RSGInc/PierceCast/wiki/Inputs#summaries)|Definitions for aggregation summaries|
-|[**trucks**](https://github.com/RSGInc/PierceCast/wiki/Inputs#trucks)|Truck model inputs|
-|[**vdfs**](https://github.com/RSGInc/PierceCast/wiki/Inputs#vdfs)|Volume-delay functions|
+|[**roster**](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs/#roster)|Daysim roster files|
+|[**skim_parameters**](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#skim-params)|Parameter settings for skimming and assignment|
+|[**summaries**](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#summaries)|Definitions for aggregation summaries|
+|[**trucks**](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#trucks)|Truck model inputs|
+|[**vdfs**](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#vdfs)|Volume-delay functions|
 
 ## Coefficients
 This directory contains 23 files providing coefficients for different DaySim models. The coefficient files are in *.F12 format and can be edited by the user for calibration purposes.
@@ -145,29 +145,29 @@ Here is a list of coefficient files in the directory:
 
 |Coefficient File| Model|
 |----------------|------------|
-|[AutoOwnershipModel_psrcper1.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/AutoOwnershipModel.F12)| Auto ownership model
-|[EscortTourModeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/EscortTourModeModel.F12)| Escort tour mode model
-|[IndividualPersonDayPatternModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/IndividualPersonDayPatternModel.F12)| Individual person day pattern model
-|[IntermediateStopGenerationModel_psrcper1.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/IntermediateStopGenerationModel.F12)|Intermediate stop generation model
-|[IntermediateStopLocationModel_psrcper1.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/IntermediateStopGenerationModel.F12)| Intermediate stop location model
-|[OtherHomeBasedTourModeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/OtherHomeBasedTourModeModel.F12)|Other home based tour mode model
-|[OtherHomeBasedTourTimeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/OtherHomeBasedTourTimeModel.F12)|Other home based tour time model
-|[OtherTourDestinationModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/OtherTourDestinationModel.F12)|Other tour destination model
-|[PayToParkAtWorkplaceModel_psrcper1.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/PayToParkAtWorkplaceModel_psrcper1.F12)|Pay to park at workplace model
-|[PersonExactNumberOfToursModel_psrcper1.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/PersonExactNumberOfToursModel_psrcper1.F12)|Person exact number of tours model
-|[SchoolLocationModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/SchoolLocationModel.F12)|School location model
-|[SchoolTourModeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/SchoolTourModeModel.F12)|School tour mode model
-|[SchoolTourTimeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/SchoolTourTimeModel.F12)|School tour time model
-|[TransitPassOwnershipModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/TransitPassOwnershipModel.F12)|Transit pass ownership model
-|[TripModeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/TripModeModel.F12)|Trip mode model
-|[TripTimeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/TripTimeModel.F12)|Trip time model
-|[WorkbasedSubtourGenerationModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/WorkBasedSubtourGenerationModel.F12)|Work-based subtour generation model
-|[WorkBasedSubtourModeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/WorkBasedSubtourModeModel.F12)|Work-based subtour mode model
-|[WorkBasedSubtourTimeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/WorkBasedSubtourTimeModel.F12)|Work-based subtour time model
-|[WorkLocationModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/WorkLocationModel.F12)|Work location model
-|[WorkTourDestinationModel_psrcper1.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/WorkTourDestinationModel_psrcper1.F12)|Work tour destination model
-|[WorkTourModeModel.F12](https://github.com/RSGInc/PierceCast/blob/master/inputs/model/coefficients/WorkTourModeModel.F12)|Work tour mode model
-|[WorkTourTimeModel.F12](https://github.com/RSGInc/PierceCastInputs/blob/master/inputs/coefficients/WorkTourTimeModel.F12)|Work tour time model
+|[AutoOwnershipModel_psrcper1.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/AutoOwnershipModel.F12)| Auto ownership model
+|[EscortTourModeModel.F12](https://github.com/Pierce-County-Transportation/PierceCastInputs/blob/master/inputs/coefficients/EscortTourModeModel.F12)| Escort tour mode model
+|[IndividualPersonDayPatternModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/IndividualPersonDayPatternModel.F12)| Individual person day pattern model
+|[IntermediateStopGenerationModel_psrcper1.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/IntermediateStopGenerationModel.F12)|Intermediate stop generation model
+|[IntermediateStopLocationModel_psrcper1.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/IntermediateStopGenerationModel.F12)| Intermediate stop location model
+|[OtherHomeBasedTourModeModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/OtherHomeBasedTourModeModel.F12)|Other home based tour mode model
+|[OtherHomeBasedTourTimeModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/OtherHomeBasedTourTimeModel.F12)|Other home based tour time model
+|[OtherTourDestinationModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/OtherTourDestinationModel.F12)|Other tour destination model
+|[PayToParkAtWorkplaceModel_psrcper1.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/PayToParkAtWorkplaceModel_psrcper1.F12)|Pay to park at workplace model
+|[PersonExactNumberOfToursModel_psrcper1.F12](https://github.com/Pierce-County-Transportation/PierceCastInputs/blob/master/inputs/coefficients/PersonExactNumberOfToursModel_psrcper1.F12)|Person exact number of tours model
+|[SchoolLocationModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/SchoolLocationModel.F12)|School location model
+|[SchoolTourModeModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/SchoolTourModeModel.F12)|School tour mode model
+|[SchoolTourTimeModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/SchoolTourTimeModel.F12)|School tour time model
+|[TransitPassOwnershipModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/TransitPassOwnershipModel.F12)|Transit pass ownership model
+|[TripModeModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/TripModeModel.F12)|Trip mode model
+|[TripTimeModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/TripTimeModel.F12)|Trip time model
+|[WorkbasedSubtourGenerationModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/WorkBasedSubtourGenerationModel.F12)|Work-based subtour generation model
+|[WorkBasedSubtourModeModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/WorkBasedSubtourModeModel.F12)|Work-based subtour mode model
+|[WorkBasedSubtourTimeModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/WorkBasedSubtourTimeModel.F12)|Work-based subtour time model
+|[WorkLocationModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/WorkLocationModel.F12)|Work location model
+|[WorkTourDestinationModel_psrcper1.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/WorkTourDestinationModel_psrcper1.F12)|Work tour destination model
+|[WorkTourModeModel.F12](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/inputs/model/coefficients/WorkTourModeModel.F12)|Work tour mode model
+|[WorkTourTimeModel.F12](https://github.com/Pierce-County-Transportation/PierceCastInputs/blob/master/inputs/coefficients/WorkTourTimeModel.F12)|Work tour time model
 
 ## Emissions
 This folder contains vehicle emissions rates which have moved to the soundcast sqlite database in most recent versions. See definitions in the database table above.
@@ -306,8 +306,8 @@ Note that scenario inputs should be stored in a standard location for PierceCast
 
 |Name|Description|
 |:----|:-----------|
-|[**landuse**](https://github.com/RSGInc/PierceCast/wiki/Inputs#land-use)|Landuse inputs|
-|[**networks**](https://github.com/RSGInc/PierceCast/wiki/Inputs#networks)|Network inputs|
+|[**landuse**](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#land-use)|Landuse inputs|
+|[**networks**](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#networks)|Network inputs|
 
 ## Networks
 The following table lists the network-related inputs. When PierceCast is run, network data are copied to `inputs\scenario\networks` and include the following files and folders:
@@ -434,7 +434,7 @@ This file is ASCII delimited with a header record. `Real>=0` indicates a non-neg
 |YCOORD_P	|1-999999999	|The y coordinate of the parcel centroid, in integer length units (typically SPF)  
 |SQFT_P	|0-999999999	|The area of the parcel, in thousands of square-length units (typically sqft, does not need to be an integer)
 |TAZ_P	|1-9999999	|The zone that the parcel is in; must be a valid zone_id in the “zone” file 
-|LUTYPE_P	|0-9999999	|A land-use type value; [see this page for variable definitions](https://github.com/RSGInc/PierceCast/wiki/lutype_lookup)
+|LUTYPE_P	|0-9999999	|A land-use type value; [see this page for variable definitions](https://github.com/Pierce-County-Transportation/PierceCast/wiki/lutype_lookup)
 |HH_P	|Real >=0	|The number of households residing on a parcel 
 |STUGRD_P 	|Real >=0	|The number of grade school (K-8) students enrolled in schools on a parcel 
 |STUHGH_P       |Real >=0	|The number of high school (9-12) students enrolled in schools on a parcel; if this is not available separately, then set to 0 and put the number of K-12 students in stugrd_p
@@ -509,7 +509,7 @@ Relevant DaySim configuration parameters:
 |pwtaz	|-1 - 9999999	|Usual work location zone ID; this could be made optional as input as the Parcel file has the parcel-zone correspondence 
 |pwautime	|-1 - 9999999	|The one-way peak auto travel time between the residence and usual work parcels; a real number of minutes, -1 if no usual work location; could be made optional as input, used as output for calibration
 |pwautime	|-1 - 9999999	|The one-way peak auto travel distance between the residence and usual work parcels; a real number of miles, -1 if no usual work location; could be made optional as input, used as output for calibration
-|prace|1- 7 |Person race; see [Person Race Characteristics definitions in table below](https://github.com/RSGInc/PierceCast/wiki/Inputs#person-race-characteristics)|
+|prace|1- 7 |Person race; see [Person Race Characteristics definitions in table below](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#person-race-characteristics)|
 |pstyp	|0 - 2	|Worker type (0=non-student, 1=full time student, 2=part time student if known – part-time distinction not used in DaySim code)
 |pspcl	|-1 - 9999999	|Usual school location parcel ID; -1 for none/missing, otherwise must be a valid parcel ID present in the Parcel file 
 |pstaz	|-1 - 9999999	|Usual school location zone ID; this could be optional as input, as the Parcel file has the parcel-zone correspondence  

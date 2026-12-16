@@ -36,10 +36,10 @@ Attendees:
 
 - The model, scenario related inputs, PopulationSim setup, and model documentation are versioned privately on GitHub repository.
 
-  - Model - https://github.com/RSGInc/PierceCast/
-  - Scenario Inputs - https://github.com/RSGInc/PierceCastScenarioInputs/
-  - PopulationSim Setup - https://github.com/RSGInc/PierceCastPopulationSim
-  - Documentation - https://github.com/RSGInc/PierceCast/wiki
+  - Model - https://github.com/Pierce-County-Transportation/PierceCast/
+  - Scenario Inputs - https://github.com/Pierce-County-Transportation/PierceCastScenarioInputs/
+  - PopulationSim Setup - https://github.com/Pierce-County-Transportation/PierceCastPopulationSim
+  - Documentation - https://github.com/Pierce-County-Transportation/PierceCast/wiki
 
   Request to access these repositories by specific individuals should be directed to Nagendra Dhakar [RSG].
 

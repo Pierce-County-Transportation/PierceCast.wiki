@@ -3,7 +3,7 @@
 * For cloud runs, follow [these instructions]().
 
 # Download or clone the current code on the machine where you are running.
-* We are currently - as of 7/25/2018- using the [dev branch](https://github.com/RSGInc/PierceCast/tree/dev)
+* We are currently - as of 7/25/2018- using the [dev branch](https://github.com/Pierce-County-Transportation/PierceCast/tree/dev)
 
 # Create an Inputs directory folder for your runs on R:\.
 * To get started, copy a recent model run inputs folder from the run that is closest to the one you are trying to start.

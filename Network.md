@@ -1,7 +1,7 @@
 This section describes two network models used in PierceCast:
-* [Network Assignment](https://github.com/RSGInc/PierceCast/wiki/Network#network-assignment)
-* [Network Skimming](https://github.com/RSGInc/PierceCast/wiki/Network#network-skimming)
-* [Bike Model](https://github.com/RSGInc/PierceCast/wiki/Network#bike-model)
+* [Network Assignment](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Network#network-assignment)
+* [Network Skimming](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Network#network-skimming)
+* [Bike Model](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Network#bike-model)
 
 # Network Assignment
 A network assignment model estimates volume on each link in the transportation system for both highway and transit modes. In addition, the model generates performance measures such as congested speed or travel time on a highway link or the boardings and alightings on a transit route. 
@@ -30,7 +30,7 @@ Network assignment is performed separately for each mode (auto and transit) and 
 ## Highway Assignment
 The highway assignment uses an equilibrium procedure to assign vehicle trips to the roadway network for different time periods. This is a user-optimal procedure that is based on the assumption that each traveler chooses a route that is the shortest time path. The highway assignment is performed in the Emme software and utilizes the gradient-based path analysis.
 
-The highway assignment procedure is applied iteratively; travel times are updated after each iteration to reflect congestion occurring on the network. These updates to travel time are based on a [volume-delay function](https://github.com/RSGInc/PierceCast/tree/dev/inputs/model/vdfs) for each link. The majority of roads use a derivative of the volume-delay function originally developed by the Bureau of Public Roads (BPR). The free-flow time is based initially on the network data provided for each link and then updated in each iteration to represent the travel time from the last iteration. This process continues until “equilibrium" is reached, which is based on achieving one of the following criteria:
+The highway assignment procedure is applied iteratively; travel times are updated after each iteration to reflect congestion occurring on the network. These updates to travel time are based on a [volume-delay function](https://github.com/Pierce-County-Transportation/PierceCast/tree/dev/inputs/model/vdfs) for each link. The majority of roads use a derivative of the volume-delay function originally developed by the Bureau of Public Roads (BPR). The free-flow time is based initially on the network data provided for each link and then updated in each iteration to represent the travel time from the last iteration. This process continues until “equilibrium" is reached, which is based on achieving one of the following criteria:
 
 * The best relative gap is less than 0.01% (0.001). This is the difference between the current assignment and a perfect equilibrium assignment.
 * The normalized gap or trip time difference is less than 0.001. This is the difference between the mean trip time of the current assignment and the mean minimal trip time.
@@ -60,7 +60,7 @@ The multi-class assignment is performed for 12 vehicle classes, which are develo
 ## Optional User Classes
 
 ### Autonomous Vehicles
-Users may run scenarios with autonomous vehicles (AVs), which are assigned as separate classes. These will not be available unless provided in [input_configuration.py](https://github.com/RSGInc/PierceCast/blob/master/input_configuration.py) `include_av = True`. Values of time are assumed the same as conventional (non-AV) user classes. 
+Users may run scenarios with autonomous vehicles (AVs), which are assigned as separate classes. These will not be available unless provided in [input_configuration.py](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/input_configuration.py) `include_av = True`. Values of time are assumed the same as conventional (non-AV) user classes. 
 
 | User Class      | Definition|
 | ----------- | ----------- |
@@ -75,7 +75,7 @@ Users may run scenarios with autonomous vehicles (AVs), which are assigned as se
 | av_hov3_inc3 | AV HOV 3 Income Level 3 |
 
 ### Delivery Vehicles
-A rudimentary model to measure impacts of increased at-home delivery trips can be activated by setting `include_deliery = True` in [input_configuration.py](https://github.com/RSGInc/PierceCast/blob/master/input_configuration.py). Doing so will add another user class as follows. Delivery trips are calculated in the truck model, but are only assigned to the network and included in the model when this configuration is active. Total number of regional delivery trips can be assigned in the  `total_delivery_trips` field in [emme_configuration.py](https://github.com/RSGInc/PierceCast/blob/master/emme_configuration.py)
+A rudimentary model to measure impacts of increased at-home delivery trips can be activated by setting `include_deliery = True` in [input_configuration.py](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/input_configuration.py). Doing so will add another user class as follows. Delivery trips are calculated in the truck model, but are only assigned to the network and included in the model when this configuration is active. Total number of regional delivery trips can be assigned in the  `total_delivery_trips` field in [emme_configuration.py](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/emme_configuration.py)
 
 | User Class      | Definition|
 | ----------- | ----------- |
@@ -109,7 +109,7 @@ The transit mode contains five transit submodes:
 | CommuterRail | Commuter Rail Trips|
 
 # Network Skimming
-Network skims are produced by time period in HDF5 format and are stored [in the input directory](https://github.com/RSGInc/PierceCast/tree/dev/inputs). The files contain both highway and transit skims.
+Network skims are produced by time period in HDF5 format and are stored [in the input directory](https://github.com/Pierce-County-Transportation/PierceCast/tree/dev/inputs). The files contain both highway and transit skims.
 
 ## Highway
 Four travel attributes are skimmed for every highway vehicle class: travel time (t), distance (d), cost (c), and generalized cost (g). The following table presents highway skims produced by the model. In the table, an `x` represents availability of the attribute for the vehicle class. For example, three skims are available for svtl1: travel time (svtl1t), travel distance (svtl1d), and travel cost (svtl1c).
@@ -177,13 +177,13 @@ The model also produces travel time skims for bike and walk modes. The skims are
 |mfbkpt	|Perceived biking time	
 
 # Bike Model
-PierceCast has a separate [bike assignment model](https://github.com/RSGInc/PierceCast/wiki/Bike-Model) that uses generalized cost based on multiple attributes that affect likelihood of biking on a roadway. Three important attributes are used in the calculation of bike cost (bike weight): 
+PierceCast has a separate [bike assignment model](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Bike-Model) that uses generalized cost based on multiple attributes that affect likelihood of biking on a roadway. Three important attributes are used in the calculation of bike cost (bike weight): 
 1. Total vehicles on the roadway
 1. Bike facility - premium (Trail/Separated bike lane), standard (bike lane striped, Bike shoulder, and Wider lane/shared shoulder), or none
 1. Elevation gain (up slope) on the roadway
 
-The weights (perception factor) for the above attributes are provided by a user in [input_configuration.py](https://github.com/RSGInc/PierceCast/blob/master/input_configuration.py). Based on the weights for the three attributes, a total weight for biking on a link is calculated. This total weight is then used to assign bike trips on the network. After the assignment , bike skims are also generated based on the total weight.
+The weights (perception factor) for the above attributes are provided by a user in [input_configuration.py](https://github.com/Pierce-County-Transportation/PierceCast/blob/master/input_configuration.py). Based on the weights for the three attributes, a total weight for biking on a link is calculated. This total weight is then used to assign bike trips on the network. After the assignment , bike skims are also generated based on the total weight.
 
 ----
 
-Previous: [Daysim](https://github.com/RSGInc/PierceCast/wiki/DaySim) | Next: [Submodels](https://github.com/RSGInc/PierceCast/wiki/Submodels)
+Previous: [Daysim](https://github.com/Pierce-County-Transportation/PierceCast/wiki/DaySim) | Next: [Submodels](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Submodels)

@@ -13,12 +13,12 @@ Here is a list of the scripts available in the folder:
 
 |Name|Description|
 |----|-----|
-|[psrc2pc_trucksens.py](https://github.com/RSGInc/PierceCast/wiki/SoundCast-to-PierceCast#psrc2pc_trucksens)|Updates zones in truck inputs
-|[psrc2pc_parcel.py](https://github.com/RSGInc/PierceCast/wiki/SoundCast-to-PierceCast#psrc2pc_parcel)|Updates zones in primary parcel filetion summary input files
-|[psrc2pc_hhs.py](https://github.com/RSGInc/PierceCast/wiki/SoundCast-to-PierceCast#psrc2pc_hhspy)|Updates household zone in synthetic population
-|[psrc2pc_intrazonal.py](https://github.com/RSGInc/PierceCast/wiki/SoundCast-to-PierceCast#psrc2pc_intrazonalpy)|Updates from/to zones for intrazonal inputs
-|[psrc2pc_fares.py](https://github.com/RSGInc/PierceCast/wiki/SoundCast-to-PierceCast#psrc2pc_fares)|Updates transit fare zones in network file
-|[psrc2pc_db_inputs.py](https://github.com/RSGInc/PierceCast/wiki/SoundCast-to-PierceCast#psrc2pc_db_inputs)|Update zones in model inputs and traffic counts in validation data found in the database file
+|[psrc2pc_trucksens.py](https://github.com/Pierce-County-Transportation/PierceCast/wiki/SoundCast-to-PierceCast#psrc2pc_trucksens)|Updates zones in truck inputs
+|[psrc2pc_parcel.py](https://github.com/Pierce-County-Transportation/PierceCast/wiki/SoundCast-to-PierceCast#psrc2pc_parcel)|Updates zones in primary parcel filetion summary input files
+|[psrc2pc_hhs.py](https://github.com/Pierce-County-Transportation/PierceCast/wiki/SoundCast-to-PierceCast#psrc2pc_hhspy)|Updates household zone in synthetic population
+|[psrc2pc_intrazonal.py](https://github.com/Pierce-County-Transportation/PierceCast/wiki/SoundCast-to-PierceCast#psrc2pc_intrazonalpy)|Updates from/to zones for intrazonal inputs
+|[psrc2pc_fares.py](https://github.com/Pierce-County-Transportation/PierceCast/wiki/SoundCast-to-PierceCast#psrc2pc_fares)|Updates transit fare zones in network file
+|[psrc2pc_db_inputs.py](https://github.com/Pierce-County-Transportation/PierceCast/wiki/SoundCast-to-PierceCast#psrc2pc_db_inputs)|Update zones in model inputs and traffic counts in validation data found in the database file
 
 ## psrc2pc_trucksens.py
 **Objective:** This script updates truck inputs located under `inputs/model/trucks`: `truck_districts.ens`

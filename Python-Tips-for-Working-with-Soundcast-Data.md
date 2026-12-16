@@ -28,7 +28,7 @@ Note that if working from an interactive IDE or a Jupyter Notebook, you can chec
 df_person.head()    # to see the top 10 rows of the dataframe
 df_person.columns    # to get a list of all columns
 ```
-We can filter by worker type to get only full-time workers. Recall that a [data dictionary for Daysim outputs](https://github.com/RSGInc/PierceCast/wiki/Inputs#synthetic-population-hh_and_personsh5) is available within the wiki. Since this is a filter of the full data, we can keep the original full df_person table and store this subset table as a new variable *df_worker*
+We can filter by worker type to get only full-time workers. Recall that a [data dictionary for Daysim outputs](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Inputs#synthetic-population-hh_and_personsh5) is available within the wiki. Since this is a filter of the full data, we can keep the original full df_person table and store this subset table as a new variable *df_worker*
 
 `df_worker = df_person[df_person['pwtyp'] == 1]`
 
@@ -73,7 +73,7 @@ The following function uses this logic to extract each column of data to its app
 ```
 
 # Other Resources
-Many examples of using pandas for data analysis can be found on the web, as well as within the PierceCast code itself. Many of the PierceCast Jupyter Notebook (such as [this one]()) can be viewed directly in the browser through Github. A set of other notebooks can be found in [scripts/summarize/standard/notebooks](https://github.com/RSGInc/PierceCast/tree/master/scripts/summarize/notebooks).
+Many examples of using pandas for data analysis can be found on the web, as well as within the PierceCast code itself. Many of the PierceCast Jupyter Notebook (such as [this one]()) can be viewed directly in the browser through Github. A set of other notebooks can be found in [scripts/summarize/standard/notebooks](https://github.com/Pierce-County-Transportation/PierceCast/tree/master/scripts/summarize/notebooks).
 
 # Virtual Environments
 PierceCast is designed to be run within a virtual environment. This is a specific version of Python libraries and versions that can be turned on and off as needed. In addition to the virtual environment used by PierceCast, it may be useful to create other environments for different types of analysis. For instance, the environment used for PierceCast must use a specific, older version of Python 2, but as newer tools become available, users may want to use Python 3 separately. The following section describes how to create a new environment and install some specific libraries. The example is centered around the use of the **geopandas** library, which is very useful for spatial analyses often performed manually in ArcGIS. The geopandas library is very helpful for automating such processes, but works much better with Python 3. Therefore, we recommend installing a separate virtual environment for this as demonstrated below. 

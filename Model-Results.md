@@ -8,7 +8,7 @@ The other most useful outputs include the following spreadsheets:
 - **outputs\network\network_summary_detailed.xlsx**: several sheets reporting a wide variety of results, from traffic counts to transit boardings and VMT, VHT, and delay by time of day. 
 - **outputs\daysim\DaysimReport.xlsx**: basic summaries of Daysim models including average trip length, VMT per person, et c.
 
-The standard outputs are stored in the \outputs directory, in the format below. See the detailed wiki page for [full list of outputs](https://github.com/RSGInc/PierceCast/wiki/Outputs) produced from a model run.
+The standard outputs are stored in the \outputs directory, in the format below. See the detailed wiki page for [full list of outputs](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Outputs) produced from a model run.
 - \outputs
     - \bike
         - **bike_attr.csv**: bicycle facility attributes for links 

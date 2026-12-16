@@ -1,10 +1,10 @@
 PierceCast is an activity-based model system, derived from [SoundCast](https://github.com/psrc/Soundcast/), that represents the travel behavior of each individual and household throughout the Pierce County along with King, Kitsap, and Snohomish counties. The model depicts travel behaviors that depend on the built environment and demand from other users. PierceCast outputs transportation network measures such as highway volumes in one-hour periods in a future year, or number of boardings on a transit line. It also outputs measures related to people like average distance to work by home county or the number of transit trips different types of people will take.
 
 The three main components of PierceCast are:
-- person trip demand in the [DaySim activity-based model](https://github.com/RSGInc/PierceCast/wiki/DaySim)
-- [submodels](https://github.com/RSGInc/PierceCast/wiki/Submodels) including external, truck, and special trips (to unique locations like airports and military bases)
-- [trip assignment onto road networks](https://github.com/RSGInc/PierceCast/wiki/Network)
-- [output preparation for analysis](https://github.com/RSGInc/PierceCast/wiki/Model-Results)
+- person trip demand in the [DaySim activity-based model](https://github.com/Pierce-County-Transportation/PierceCast/wiki/DaySim)
+- [submodels](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Submodels) including external, truck, and special trips (to unique locations like airports and military bases)
+- [trip assignment onto road networks](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Network)
+- [output preparation for analysis](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Model-Results)
 
 DaySim is a modeling approach and software platform to simulate resident daily travel and activities on a typical weekday for the residents of a metropolitan region or state. In essence, DaySim replaces the trip generation, trip distribution and mode choice steps of a 4-step model, while representing more aspects of travel behavior (auto ownership, trip chaining, time of day scheduling, detailed market segmentation, etc.) Daysim integrates with EMME by generating resident trip matrices for assignment and uses the network skims from assignment for the next global iteration of DaySim.
 
@@ -35,4 +35,4 @@ A simplified description of model processes is shown below. Initial setup script
 
 
 ----
-Next: [DaySim Person Trip Demand Models](https://github.com/RSGInc/PierceCast/wiki/DaySim)
+Next: [DaySim Person Trip Demand Models](https://github.com/Pierce-County-Transportation/PierceCast/wiki/DaySim)

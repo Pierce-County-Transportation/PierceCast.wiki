@@ -1,5 +1,5 @@
 ## Scenario Input Files
-The [PierceCast Scenario Inputs](https://github.com/RSGInc/PierceCastScenarioInputs) contains scenario inputs to the PierceCast model. For the setup purposes we will assume that the respository is downloaded to  `C:\users\jane\piercecast_test\piercecastscenarioinputs-master` folder.
+The [PierceCast Scenario Inputs](https://github.com/Pierce-County-Transportation/PierceCastScenarioInputs) contains scenario inputs to the PierceCast model. For the setup purposes we will assume that the respository is downloaded to  `C:\users\jane\piercecast_test\piercecastscenarioinputs-master` folder.
 
 Inputs are made available in hierarchy by year for land use and network inputs. This allows the user to specify various alternatives for each year, and allows a combination of different land use and network combinations. In the provided 2018 input data the directory structure is as follows:
 
@@ -19,7 +19,7 @@ Inputs are made available in hierarchy by year for land use and network inputs. 
                 * all network data corresponding to year 2018 and the RTP assumptions
 
 ## Input Configuration
-The primary control configuration for typical runs is the [input_configuration.py](https://github.com/RSGInc/PierceCast/blob/dev/input_configuration.py) file in the root directory of the PierceCast repository. This file should be updated to identify the location of model inputs prior to running. 
+The primary control configuration for typical runs is the [input_configuration.py](https://github.com/Pierce-County-Transportation/PierceCast/blob/dev/input_configuration.py) file in the root directory of the PierceCast repository. This file should be updated to identify the location of model inputs prior to running. 
 
 ### Input Paths
 Near the top of input_configuration.py, ensure that following parameters are accurate and point to the proper input set. 
@@ -78,4 +78,4 @@ These components may be run or skipped individually, as defined by parameters in
 
 
 -----
-### ----> Next Step: [Run](https://github.com/RSGInc/PierceCast/wiki/Running-PierceCast)
+### ----> Next Step: [Run](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Running-PierceCast)

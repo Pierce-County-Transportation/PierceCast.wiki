@@ -18,8 +18,8 @@ Mode choice for airport trips
 Bug fix in destination choice model for social/recreation trips
 
 The source code is available here:
-https://github.com/RSGInc/PierceCast/releases/tag/v2.1
+https://github.com/Pierce-County-Transportation/PierceCast/releases/tag/v2.1
 
 
 Instructions for model installation can be found here:
-https://github.com/RSGInc/PierceCast/wiki
+https://github.com/Pierce-County-Transportation/PierceCast/wiki

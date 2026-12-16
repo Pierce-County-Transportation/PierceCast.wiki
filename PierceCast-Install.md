@@ -13,7 +13,7 @@ Cloud servers are provided by AWS, which allow scalable machine power. An ideal 
 
 
 ## Clone PierceCast Repository
-Download the code base as a [ZIP file](https://github.com/RSGInc/PierceCast/archive/refs/heads/dev.zip), or use a [Git GUI or command line utility](https://git-for-windows.github.io/). For those unfamiliar with Git, we recommend downloading the code as a ZIP file for simplicity. For the setup purposes we will assume that the repository is downloaded in  `C:\users\jane\piercecast_test\piercecast-dev` directory.
+Download the code base as a [ZIP file](https://github.com/Pierce-County-Transportation/PierceCast/archive/refs/heads/dev.zip), or use a [Git GUI or command line utility](https://git-for-windows.github.io/). For those unfamiliar with Git, we recommend downloading the code as a ZIP file for simplicity. For the setup purposes we will assume that the repository is downloaded in  `C:\users\jane\piercecast_test\piercecast-dev` directory.
 
 **NOTE:** before unzipping any inputs or code, **be sure the folder is "unblocked"** by right-clicking the downloaded, zipped folder to access "Properties" -> "General"; check the boxed labeled "Unblock" in the Security section at the bottom of the window. 
 
@@ -32,7 +32,7 @@ PierceCast is designed to run in a virtual environment, which maintains a consis
          * The default install path is long. You may prefer to change it to a simpler path like `C:/Anaconda`
          * Add Anaconda to the PATH and register Anaconda as default Python 3.8
     
-* After installed, open an Anaconda prompt and navigate to the downloaded/cloned [PierceCast repository](https://github.com/RSGInc/PierceCast). (e.g., `cd C:\users\jane\piercecast_test\piercecast-dev`)
+* After installed, open an Anaconda prompt and navigate to the downloaded/cloned [PierceCast repository](https://github.com/Pierce-County-Transportation/PierceCast). (e.g., `cd C:\users\jane\piercecast_test\piercecast-dev`)
 * Run the following command to build a virtual environment called "model_py3" for running PierceCast:
     `conda env create -f inputs\model-spec.yml`
 * This could take several minutes. If you need to uninstall the "model_py3" environment at any point, you can use the command: `conda env remove -n model_py3`
@@ -78,7 +78,7 @@ Best practice is to do the following after the above steps are complete.
 
 ## .NET Framework
 
-[The Daysim demand model](https://github.com/RSGInc/DaySim/wiki) is built within the .NET framework. The correct version of .NET is required for all Daysim libraries to function properly. The recommend way to optain .NET is by downloading and installing Visual Studio Community (the free version of Microsoft's IDE). When installing, make sure to select .NET libraries as part of the install. After install, open the Visual Studio Installer and modify the install to only use the following versions of .NET:
+[The Daysim demand model](https://github.com/Pierce-County-Transportation/DaySim/wiki) is built within the .NET framework. The correct version of .NET is required for all Daysim libraries to function properly. The recommend way to optain .NET is by downloading and installing Visual Studio Community (the free version of Microsoft's IDE). When installing, make sure to select .NET libraries as part of the install. After install, open the Visual Studio Installer and modify the install to only use the following versions of .NET:
 
 
     * .NET 8.0
@@ -92,4 +92,4 @@ Best practice is to do the following after the above steps are complete.
 To generate validation and summary reports, you will need to install [Quarto](https://quarto.org/), which enables rendering of the notebooks. Visit https://quarto.org/docs/get-started/ and follow the installation instructions
 
 -----
-### ----> Next Install Step: [Setup](https://github.com/RSGInc/PierceCast/wiki/Setup)
+### ----> Next Install Step: [Setup](https://github.com/Pierce-County-Transportation/PierceCast/wiki/Setup)
